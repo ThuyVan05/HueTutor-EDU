@@ -1,7 +1,7 @@
 # HueTutor EDU — Hệ thống Kết nối Gia sư Sinh viên Đại học Huế
 
 > **Đề tài Khóa luận Tốt nghiệp:**  
-> **Phát triển hệ thống kết nối gia sư sinh viên Đại học Huế có xác thực và quản lý tiến độ học tập tại Thành phố Huế sử dụng ReactJS, Node.js.**
+> **Phát triển hệ thống kết nối gia sư sinh viên Đại học Huế và quản lý tiến độ học tập cho học sinh bậc phổ thông (THCS – THPT) tại Thành phố Huế sử dụng ReactJS, Node.js.**
 
 ---
 
