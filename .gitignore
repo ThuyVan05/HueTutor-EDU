@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+build/
+client/build/
+
+# Sensitive environment variables (keep .env.example files tracked)
+.env
+.env.local
+.env.*.local
+server/.env
+server/.env.local
+client/.env
+client/.env.local
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Uploaded user files: ignore real user uploads, keep illustrated .svg sample cards & avatars
+server/uploads/*
+!server/uploads/private_cards/
+server/uploads/private_cards/*
+!server/uploads/private_cards/.gitkeep
+!server/uploads/private_cards/*.svg
+!server/uploads/avatars/
+server/uploads/avatars/*
+!server/uploads/avatars/.gitkeep
+!server/uploads/avatars/*.svg
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

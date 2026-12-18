@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="540" viewBox="0 0 856 540">
+  <defs>
+    <linearGradient id="huscTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eaf4ff"/>
+    </linearGradient>
+    <linearGradient id="huscBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17499f"/>
+      <stop offset="55%" stop-color="#1d56b8"/>
+      <stop offset="100%" stop-color="#103275"/>
+    </linearGradient>
+    <clipPath id="huscClip">
+      <rect width="856" height="540" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#huscClip)">
+    <!-- Thanh trên nền trắng chữ xanh dương -->
+    <rect width="856" height="124" fill="url(#huscTop)"/>
+
+    <!-- Logo khiên ĐH Khoa học bên trái -->
+    <g transform="translate(56, 18)">
+      <path d="M6 0 L76 0 L80 50 Q41 92 2 50 Z" fill="#15479c" stroke="#0d3578" stroke-width="2"/>
+      <path d="M22 22 L60 22 L60 32 L34 32 L34 40 L58 40 L58 58 Q41 70 24 58 L24 48 L48 48 L48 44 L22 44 Z" fill="#ffffff"/>
+    </g>
+
+    <line x1="176" y1="24" x2="176" y2="102" stroke="#60a5fa" stroke-width="2.5"/>
+
+    <text x="206" y="54" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#15479c" letter-spacing="0.8">ĐẠI HỌC HUẾ</text>
+    <text x="206" y="96" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="900" fill="#15479c" letter-spacing="0.5">TRƯỜNG ĐẠI HỌC KHOA HỌC</text>
+
+    <!-- Thân thẻ nền xanh dương đậm chuyển sắc -->
+    <rect y="124" width="856" height="416" fill="url(#huscBody)"/>
+
+    <!-- Hình mờ logo khiên ĐHKH bên phải -->
+    <g transform="translate(604, 178)" opacity="0.13">
+      <path d="M12 0 L176 0 L186 116 Q94 214 2 116 Z" fill="none" stroke="#ffffff" stroke-width="6"/>
+      <path d="M48 52 L140 52 L140 76 L76 76 L76 96 L136 96 L136 138 Q94 166 52 138 L52 114 L112 114 L112 104 L48 104 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Chip thẻ vàng + NFC phía trên ảnh chân dung bên trái -->
+    
+    <defs>
+      <linearGradient id="chipGrad_52_152_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f3d98b"/>
+        <stop offset="100%" stop-color="#d4a644"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(52, 152)">
+      <rect width="78" height="60" rx="10" fill="url(#chipGrad_52_152_gold)" stroke="#8d6a1f" stroke-width="1.6"/>
+      <line x1="0" y1="20" x2="26" y2="20" stroke="#8d6a1f" stroke-width="1.3"/>
+      <line x1="0" y1="40" x2="26" y2="40" stroke="#8d6a1f" stroke-width="1.3"/>
+      <line x1="52" y1="20" x2="78" y2="20" stroke="#8d6a1f" stroke-width="1.3"/>
+      <line x1="52" y1="40" x2="78" y2="40" stroke="#8d6a1f" stroke-width="1.3"/>
+      <line x1="26" y1="0" x2="26" y2="60" stroke="#8d6a1f" stroke-width="1.3"/>
+      <line x1="52" y1="0" x2="52" y2="60" stroke="#8d6a1f" stroke-width="1.3"/>
+      <rect x="26" y="16" width="26" height="28" rx="4" fill="none" stroke="#8d6a1f" stroke-width="1.3"/>
+    </g>
+  
+    
+    <g transform="translate(144, 164)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
+      <path d="M4 11 A10 10 0 0 1 4 27"/>
+      <path d="M10 6 A16 16 0 0 1 10 32"/>
+      <path d="M16 1 A22 22 0 0 1 16 37"/>
+    </g>
+  
+
+    <!-- Ảnh chân dung bên trái -->
+    
+    <defs>
+      <clipPath id="portraitClip_44_236">
+        <rect x="44" y="236" width="170" height="222" rx="4"/>
+      </clipPath>
+    </defs>
+    <rect x="44" y="236" width="170" height="222" rx="4" fill="#2579e4" stroke="#93c5fd" stroke-width="1.5"/>
+    <g clip-path="url(#portraitClip_44_236)">
+      <g transform="translate(44, 236) scale(0.7727, 0.8222)">
+        <path d="M48 92 C46 52, 74 34, 110 34 C146 34, 174 52, 172 92 C174 128, 166 158, 154 170 L66 170 C54 158, 46 128, 48 92 Z" fill="#1f2937"/>
+        <!-- Áo sơ mi trắng sinh viên -->
+        <path d="M18 270 C24 202, 58 176, 110 176 C162 176, 196 202, 202 270 Z" fill="#f8fafc"/>
+        <path d="M84 176 L110 212 L136 176" fill="none" stroke="#cbd5e1" stroke-width="3.5"/>
+        <polygon points="84,176 110,210 92,216 74,190" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <polygon points="136,176 110,210 128,216 146,190" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="110" cy="226" r="2.6" fill="#94a3b8"/>
+        <circle cx="110" cy="246" r="2.6" fill="#94a3b8"/>
+
+        <!-- Cổ & khuôn mặt -->
+        <rect x="94" y="148" width="32" height="36" rx="12" fill="#efc29b"/>
+        <path d="M94 160 Q110 172 126 160 L126 150 L94 150 Z" fill="#dba980" opacity="0.5"/>
+        <circle cx="66" cy="110" r="9" fill="#efc29b"/>
+        <circle cx="154" cy="110" r="9" fill="#efc29b"/>
+        <ellipse cx="110" cy="106" rx="44" ry="50" fill="#f7cfb0"/>
+
+        <!-- Lông mày, mắt, mũi, miệng -->
+        <path d="M80 93 Q89 88 99 92" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M121 92 Q131 88 140 93" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="90" cy="106" r="4.2" fill="#1e293b"/>
+        <circle cx="130" cy="106" r="4.2" fill="#1e293b"/>
+        <circle cx="91.5" cy="104.5" r="1.4" fill="#ffffff"/>
+        <circle cx="131.5" cy="104.5" r="1.4" fill="#ffffff"/>
+        <path d="M110 109 L107.5 119 L112.5 120" fill="none" stroke="#cfa07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M98 132 Q110 141 122 132" fill="none" stroke="#b95c4b" stroke-width="2.8" stroke-linecap="round"/>
+        
+        <path d="M62 88 C68 54, 88 42, 110 42 C134 42, 152 54, 158 88 C146 72, 132 65, 114 64 C96 66, 76 74, 62 88 Z" fill="#1f2937"/>
+      </g>
+    </g>
+  
+
+    <!-- Thông tin sinh viên chữ trắng bên phải -->
+    <text x="252" y="182" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" fill="#ffffff" letter-spacing="1">THẺ SINH VIÊN</text>
+
+    <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ffffff">
+      <text x="252" y="232" fill="#dbeafe">Họ &amp; tên</text>
+      <text x="372" y="232" fill="#dbeafe">:</text>
+      <text x="390" y="232" font-size="24" font-weight="900" fill="#ffffff">BÙI THỊ THU HÀ</text>
+
+      <text x="252" y="274" fill="#dbeafe">Ngày sinh</text>
+      <text x="372" y="274" fill="#dbeafe">:</text>
+      <text x="390" y="274" font-weight="bold">21/12/2005</text>
+
+      <text x="252" y="316" fill="#dbeafe">Lớp</text>
+      <text x="372" y="316" fill="#dbeafe">:</text>
+      <text x="390" y="316" font-weight="bold">ĐỊA LÝ K47A</text>
+
+      <text x="252" y="358" fill="#dbeafe">Khóa học</text>
+      <text x="372" y="358" fill="#dbeafe">:</text>
+      <text x="390" y="358" font-weight="bold">2023-2027</text>
+
+      <text x="252" y="400" fill="#dbeafe">Mã SV</text>
+      <text x="372" y="400" fill="#dbeafe">:</text>
+      <text x="390" y="400" font-family="'Courier New', monospace" font-size="24" font-weight="bold" fill="#fde68a">23T1020456</text>
+    </g>
+
+    <!-- Dải mã vạch mô phỏng gọn gàng góc dưới phải -->
+    <rect x="252" y="424" width="290" height="50" rx="6" fill="#ffffff" opacity="0.95"/>
+    <rect x="264.0" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="268.9" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="275.8" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="281.7" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="286.6" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="293.5" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="296.4" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="300.3" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="303.2" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="308.1" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="311.0" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="315.9" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="321.8" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="324.7" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="328.6" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="334.5" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="340.4" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="347.3" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="353.2" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="360.1" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="366.0" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="369.9" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="372.8" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="377.7" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="384.6" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="387.5" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="392.4" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="398.3" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="403.2" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="407.1" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="412.0" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="418.9" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="423.8" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="428.7" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="434.6" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="439.5" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="444.4" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="447.3" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="452.2" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="455.1" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="460.0" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="465.9" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="470.8" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="474.7" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="477.6" y="431" width="2.4" height="36" fill="#0f172a"/><rect x="482.5" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="489.4" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="494.3" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="501.2" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="507.1" y="431" width="3.4" height="36" fill="#0f172a"/><rect x="514.0" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="516.9" y="431" width="1.4" height="36" fill="#0f172a"/><rect x="520.8" y="431" width="3.4" height="36" fill="#0f172a"/>
+    <text x="812" y="458" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#bfdbfe">HUSC • HUE UNIVERSITY</text>
+
+    <!-- Dải màu sắc chân thẻ đặc trưng ĐHKH -->
+    <polygon points="0,506 340,506 310,540 0,540" fill="#0ea5e9"/>
+    <polygon points="310,540 340,506 600,506 565,540" fill="#1d4ed8"/>
+    <polygon points="565,540 600,506 856,506 856,540" fill="#dc2626"/>
+  </g>
+  <rect width="856" height="540" rx="26" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+</svg>

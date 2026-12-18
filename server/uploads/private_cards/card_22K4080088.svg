@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="540" viewBox="0 0 856 540">
+  <defs>
+    <linearGradient id="hceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7fcfc"/>
+      <stop offset="55%" stop-color="#eaf6f5"/>
+      <stop offset="100%" stop-color="#d9efec"/>
+    </linearGradient>
+    <clipPath id="hceClip">
+      <rect width="856" height="540" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hceClip)">
+    <rect width="856" height="540" fill="url(#hceBg)"/>
+
+    <!-- Thanh tiêu đề trên cùng -->
+    <g transform="translate(56, 56)">
+      <circle r="30" fill="#0f4c75" stroke="#1b7f79" stroke-width="3"/>
+      <circle r="21" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">HCE</text>
+    </g>
+
+    <text x="102" y="48" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#0f3d56">ĐẠI HỌC HUẾ</text>
+    <text x="102" y="76" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#0f3d56">TRƯỜNG ĐẠI HỌC KINH TẾ</text>
+
+    <!-- Biểu tượng học thuật xanh ngọc góc trên phải -->
+    <g transform="translate(650, 32)">
+      <rect width="166" height="44" rx="10" fill="#0f766e" opacity="0.1"/>
+      <text x="83" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" fill="#0f766e" letter-spacing="0.6">HCE • HUẾ</text>
+    </g>
+
+    <!-- Đường kẻ ngang mảnh đặc trưng -->
+    <line x1="20" y1="106" x2="836" y2="106" stroke="#1e3a5f" stroke-width="3"/>
+
+    <!-- Mũi tên xanh lá & Chip thẻ bạc bên trái -->
+    <polygon points="36,200 58,184 58,216" fill="#15803d"/>
+    
+    <defs>
+      <linearGradient id="chipGrad_78_168_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d8dee6"/>
+        <stop offset="100%" stop-color="#9aa5b4"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(78, 168)">
+      <rect width="78" height="60" rx="10" fill="url(#chipGrad_78_168_silver)" stroke="#5f6c7b" stroke-width="1.6"/>
+      <line x1="0" y1="20" x2="26" y2="20" stroke="#5f6c7b" stroke-width="1.3"/>
+      <line x1="0" y1="40" x2="26" y2="40" stroke="#5f6c7b" stroke-width="1.3"/>
+      <line x1="52" y1="20" x2="78" y2="20" stroke="#5f6c7b" stroke-width="1.3"/>
+      <line x1="52" y1="40" x2="78" y2="40" stroke="#5f6c7b" stroke-width="1.3"/>
+      <line x1="26" y1="0" x2="26" y2="60" stroke="#5f6c7b" stroke-width="1.3"/>
+      <line x1="52" y1="0" x2="52" y2="60" stroke="#5f6c7b" stroke-width="1.3"/>
+      <rect x="26" y="16" width="26" height="28" rx="4" fill="none" stroke="#5f6c7b" stroke-width="1.3"/>
+    </g>
+  
+
+    <!-- Tiêu đề THẺ SINH VIÊN & Hiệu lực ở giữa -->
+    <text x="394" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="900" fill="#1e3a5f" letter-spacing="1.2">THẺ SINH VIÊN</text>
+    <text x="394" y="198" text-anchor="middle" font-family="'Courier New', monospace" font-size="21" font-weight="bold" fill="#334155">HCE ID • 22K4080088</text>
+    <text x="394" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#475569">
+      Hiệu lực: 09/22    06/26
+    </text>
+
+    <!-- Ảnh chân dung bên phải -->
+    
+    <defs>
+      <clipPath id="portraitClip_616_122">
+        <rect x="616" y="122" width="186" height="234" rx="4"/>
+      </clipPath>
+    </defs>
+    <rect x="616" y="122" width="186" height="234" rx="4" fill="#2c4d8a" stroke="#94a3b8" stroke-width="1.5"/>
+    <g clip-path="url(#portraitClip_616_122)">
+      <g transform="translate(616, 122) scale(0.8455, 0.8667)">
+        <path d="M60 96 C60 50, 80 34, 110 34 C140 34, 160 50, 160 96 C160 112, 154 122, 148 128 L72 128 C66 122, 60 112, 60 96 Z" fill="#1e293b"/>
+        <!-- Áo sơ mi trắng sinh viên -->
+        <path d="M18 270 C24 202, 58 176, 110 176 C162 176, 196 202, 202 270 Z" fill="#f8fafc"/>
+        <path d="M84 176 L110 212 L136 176" fill="none" stroke="#cbd5e1" stroke-width="3.5"/>
+        <polygon points="84,176 110,210 92,216 74,190" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <polygon points="136,176 110,210 128,216 146,190" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="110" cy="226" r="2.6" fill="#94a3b8"/>
+        <circle cx="110" cy="246" r="2.6" fill="#94a3b8"/>
+
+        <!-- Cổ & khuôn mặt -->
+        <rect x="94" y="148" width="32" height="36" rx="12" fill="#efc29b"/>
+        <path d="M94 160 Q110 172 126 160 L126 150 L94 150 Z" fill="#dba980" opacity="0.5"/>
+        <circle cx="66" cy="110" r="9" fill="#efc29b"/>
+        <circle cx="154" cy="110" r="9" fill="#efc29b"/>
+        <ellipse cx="110" cy="106" rx="44" ry="50" fill="#f7cfb0"/>
+
+        <!-- Lông mày, mắt, mũi, miệng -->
+        <path d="M80 93 Q89 88 99 92" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M121 92 Q131 88 140 93" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="90" cy="106" r="4.2" fill="#1e293b"/>
+        <circle cx="130" cy="106" r="4.2" fill="#1e293b"/>
+        <circle cx="91.5" cy="104.5" r="1.4" fill="#ffffff"/>
+        <circle cx="131.5" cy="104.5" r="1.4" fill="#ffffff"/>
+        <path d="M110 109 L107.5 119 L112.5 120" fill="none" stroke="#cfa07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M98 132 Q110 141 122 132" fill="none" stroke="#b95c4b" stroke-width="2.8" stroke-linecap="round"/>
+        
+        <path d="M62 90 C66 54, 86 38, 114 40 C140 42, 156 58, 158 88 C144 72, 126 64, 98 68 C82 72, 72 80, 62 90 Z" fill="#1e293b"/>
+      </g>
+    </g>
+  
+
+    <!-- Họ tên & Thông tin chi tiết góc dưới trái -->
+    <text x="44" y="318" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#0f2942">NGUYỄN VĂN HOÀNG NAM</text>
+
+    <g font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="bold">
+      <text x="44" y="356" fill="#475569">NGÀY SINH:</text>
+      <text x="178" y="356" fill="#0f172a">18/05/2004</text>
+
+      <text x="44" y="390" fill="#475569">MSSV:</text>
+      <text x="178" y="390" font-family="'Courier New', monospace" font-size="20" fill="#0f3d56">22K4080088</text>
+
+      <text x="44" y="424" fill="#475569">KHÓA:</text>
+      <text x="178" y="424" fill="#0f172a">2022-2026</text>
+
+      <text x="44" y="458" fill="#475569">KHOA:</text>
+      <text x="178" y="458" fill="#0f172a">HỆ THỐNG THÔNG TIN KINH TẾ</text>
+
+      <text x="44" y="492" fill="#475569">LỚP:</text>
+      <text x="178" y="492" fill="#0f172a">K56 HTTT QUẢN LÝ</text>
+    </g>
+
+    <!-- Mã vạch mô phỏng bên dưới ảnh chân dung -->
+    <rect x="548.0" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="552.9" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="557.8" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="561.7" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="566.6" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="573.5" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="578.4" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="582.3" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="589.2" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="592.1" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="598.0" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="602.9" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="607.8" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="610.7" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="615.6" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="621.5" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="628.4" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="635.3" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="639.2" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="644.1" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="649.0" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="652.9" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="659.8" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="665.7" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="672.6" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="675.5" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="679.4" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="685.3" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="688.2" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="693.1" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="698.0" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="704.9" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="708.8" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="713.7" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="717.6" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="722.5" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="725.4" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="728.3" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="734.2" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="738.1" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="745.0" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="750.9" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="753.8" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="758.7" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="761.6" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="766.5" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="772.4" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="777.3" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="782.2" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="789.1" y="376" width="2.4" height="76" fill="#1e293b"/><rect x="793.0" y="376" width="1.4" height="76" fill="#1e293b"/><rect x="795.9" y="376" width="3.4" height="76" fill="#1e293b"/><rect x="801.8" y="376" width="3.4" height="76" fill="#1e293b"/>
+    <text x="677" y="486" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#1d4ed8" letter-spacing="1">HUE<tspan fill="#0d9488">EDU</tspan></text>
+  </g>
+  <rect width="856" height="540" rx="26" fill="none" stroke="#99d5cf" stroke-width="2"/>
+</svg>

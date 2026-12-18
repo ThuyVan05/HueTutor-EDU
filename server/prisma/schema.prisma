@@ -1,0 +1,329 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== ENUMS ====================
+
+enum Role {
+  ADMIN
+  TUTOR
+  STUDENT
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum ShiftType {
+  MORNING_1
+  MORNING_2
+  AFTERNOON_1
+  AFTERNOON_2
+  EVENING_1
+  EVENING_2
+}
+
+enum RequestStatus {
+  OPEN
+  MATCHED
+  CLOSED
+}
+
+enum ClassStatus {
+  TRIAL
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum AttendanceStatus {
+  PENDING_CONFIRM
+  CONFIRMED
+  DISPUTED
+}
+
+enum ReviewType {
+  PERIODIC
+  FINAL
+}
+
+enum ScheduleChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+// ==================== 11 MODELS ====================
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password_hash String?
+  google_id     String?  @unique
+  full_name     String
+  phone         String?
+  role          Role     @default(STUDENT)
+  is_active     Boolean  @default(true)
+  created_at    DateTime @default(now())
+
+  tutor_profile    TutorProfile?
+  student_profile  StudentProfile?
+  reviews_given    Review[]       @relation("ReviewsGiven")
+  reviews_received Review[]       @relation("ReviewsReceived")
+  notifications    Notification[]
+  class_messages   ClassMessage[] @relation("ClassMessagesSent")
+
+  @@map("users")
+}
+
+model TutorProfile {
+  id                  Int                @id @default(autoincrement())
+  user_id             Int                @unique
+  student_code        String?            @unique
+  student_email       String?
+  university          String?
+  major               String?
+  subjects            String[]           @default([])
+  grade_levels        String[]           @default([])
+  wards               String[]           @default([])
+  hourly_rate         Int                @default(150000)
+  bio                 String?            @db.Text
+  avatar_url          String?
+  student_card_url    String?
+  verification_status VerificationStatus @default(UNVERIFIED)
+  reject_reason       String?            @db.Text
+  reputation_score    Float              @default(0)
+  total_reviews       Int                @default(0)
+
+  user                   User                   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  availability_schedules AvailabilitySchedule[]
+  classes                Class[]
+  applications           RequestApplication[]
+
+  @@map("tutor_profiles")
+}
+
+model AvailabilitySchedule {
+  id          Int       @id @default(autoincrement())
+  tutor_id    Int
+  day_of_week Int
+  shift       ShiftType
+
+  tutor TutorProfile @relation(fields: [tutor_id], references: [id], onDelete: Cascade)
+
+  @@unique([tutor_id, day_of_week, shift])
+  @@map("availability_schedules")
+}
+
+model StudentProfile {
+  id               Int     @id @default(autoincrement())
+  user_id          Int     @unique
+  ward             String?
+  address          String?
+  student_grade    String?
+  school_name      String?
+  learning_goal    String? @db.Text
+  reputation_score Float   @default(5.0)
+
+  user              User              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  tutoring_requests TutoringRequest[]
+  classes           Class[]
+
+  @@map("student_profiles")
+}
+
+model TutoringRequest {
+  id                Int           @id @default(autoincrement())
+  student_id        Int
+  title             String
+  subject           String
+  grade_level       String
+  ward              String
+  desired_schedules Json
+  current_level     String        @db.Text
+  learning_goal     String        @db.Text
+  offered_rate      Int
+  status            RequestStatus @default(OPEN)
+  created_at        DateTime      @default(now())
+
+  student      StudentProfile       @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  classes      Class[]
+  applications RequestApplication[]
+
+  @@map("tutoring_requests")
+}
+
+model Class {
+  id               Int         @id @default(autoincrement())
+  request_id       Int?
+  tutor_id         Int
+  student_id       Int
+  subject          String
+  grade_level      String
+  rate_per_session  Int
+  status            ClassStatus @default(TRIAL)
+  trial_date        DateTime?
+  trial_confirmed   Boolean     @default(false)
+  agreed_schedules  Json?
+  created_at        DateTime    @default(now())
+
+  request         TutoringRequest? @relation(fields: [request_id], references: [id], onDelete: SetNull)
+  tutor           TutorProfile     @relation(fields: [tutor_id], references: [id], onDelete: Cascade)
+  student         StudentProfile   @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  learning_path    LearningPath?
+  attendance_logs  AttendanceLog[]
+  reviews          Review[]
+  schedule_changes ScheduleChange[]
+  messages         ClassMessage[]
+
+  @@map("classes")
+}
+
+model LearningPath {
+  id              Int      @id @default(autoincrement())
+  class_id        Int      @unique
+  summary         String   @db.Text
+  generated_by_ai Boolean  @default(true)
+  created_at      DateTime @default(now())
+
+  class      Class               @relation(fields: [class_id], references: [id], onDelete: Cascade)
+  milestones LearningMilestone[]
+
+  @@map("learning_paths")
+}
+
+model LearningMilestone {
+  id               Int             @id @default(autoincrement())
+  learning_path_id Int
+  week_number      Int
+  topic_title      String
+  objectives       String          @db.Text
+  status           MilestoneStatus @default(PENDING)
+  tutor_note       String?         @db.Text
+  updated_at       DateTime        @updatedAt
+
+  learning_path LearningPath @relation(fields: [learning_path_id], references: [id], onDelete: Cascade)
+
+  @@map("learning_milestones")
+}
+
+model AttendanceLog {
+  id               Int              @id @default(autoincrement())
+  class_id         Int
+  session_date     DateTime
+  duration_hours   Float            @default(1.5)
+  lesson_content   String           @db.Text
+  student_progress String           @db.Text
+  is_trial         Boolean          @default(false)
+  status           AttendanceStatus @default(PENDING_CONFIRM)
+  created_at       DateTime         @default(now())
+
+  class Class @relation(fields: [class_id], references: [id], onDelete: Cascade)
+
+  @@map("attendance_logs")
+}
+
+model Review {
+  id            Int        @id @default(autoincrement())
+  class_id      Int
+  reviewer_id   Int
+  reviewee_id   Int
+  review_type   ReviewType @default(PERIODIC)
+  period_label  String?
+  rating        Int
+  comment       String     @db.Text
+  is_hidden     Boolean    @default(false)
+  report_reason String?    @db.Text
+  created_at    DateTime   @default(now())
+
+  class    Class @relation(fields: [class_id], references: [id], onDelete: Cascade)
+  reviewer User  @relation("ReviewsGiven", fields: [reviewer_id], references: [id], onDelete: Cascade)
+  reviewee User  @relation("ReviewsReceived", fields: [reviewee_id], references: [id], onDelete: Cascade)
+
+  @@index([class_id, reviewer_id])
+  @@map("reviews")
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  title      String
+  message    String   @db.Text
+  is_read    Boolean  @default(false)
+  link       String?
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model ScheduleChange {
+  id             Int                  @id @default(autoincrement())
+  class_id       Int
+  requester_role Role
+  original_date  DateTime
+  makeup_date    DateTime
+  makeup_shift   ShiftType
+  reason         String               @db.Text
+  status         ScheduleChangeStatus @default(PENDING)
+  created_at     DateTime             @default(now())
+
+  class Class @relation(fields: [class_id], references: [id], onDelete: Cascade)
+
+  @@index([class_id, status])
+  @@map("schedule_changes")
+}
+
+model RequestApplication {
+  id         Int               @id @default(autoincrement())
+  request_id Int
+  tutor_id   Int
+  message    String?           @db.Text
+  status     ApplicationStatus @default(PENDING)
+  created_at DateTime          @default(now())
+
+  request TutoringRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
+  tutor   TutorProfile    @relation(fields: [tutor_id], references: [id], onDelete: Cascade)
+
+  @@unique([request_id, tutor_id])
+  @@index([request_id, status])
+  @@map("request_applications")
+}
+
+model ClassMessage {
+  id         Int      @id @default(autoincrement())
+  class_id   Int
+  sender_id  Int
+  content    String   @db.Text
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  class  Class @relation(fields: [class_id], references: [id], onDelete: Cascade)
+  sender User  @relation("ClassMessagesSent", fields: [sender_id], references: [id], onDelete: Cascade)
+
+  @@index([class_id, created_at])
+  @@index([class_id, is_read])
+  @@map("class_messages")
+}
+
