@@ -23,7 +23,7 @@ Hệ thống tập trung giải quyết 4 bài toán thực tế tại địa b�
 | :--- | :--- |
 | **Frontend (`client/`)** | ReactJS 18, Vite 6, Tailwind CSS 3, React Router DOM v6, Axios (JWT Interceptor), Recharts, Lucide-React, React-Hot-Toast, `@react-oauth/google` (Google OAuth) |
 | **Backend (`server/`)** | Node.js, Express.js, Prisma ORM 6, JWT (`jsonwebtoken`), `bcryptjs`, `multer` (upload ảnh bảo mật), `google-auth-library`, `@google/generative-ai` (Google Gemini API) |
-| **Cơ sở dữ liệu** | **PostgreSQL** — thiết kế chuẩn hóa gồm **14 bảng dữ liệu** (`users`, `tutor_profiles`, `availability_schedules`, `student_profiles`, `tutoring_requests`, `request_applications`, `classes`, `learning_paths`, `learning_milestones`, `attendance_logs`, `schedule_changes`, `class_messages`, `reviews`, `notifications`) |
+| **Cơ sở dữ liệu** | **PostgreSQL (tổng cộng 15 bảng)** — gồm **14 bảng dữ liệu nghiệp vụ chính** (`users`, `tutor_profiles`, `availability_schedules`, `student_profiles`, `tutoring_requests`, `request_applications`, `classes`, `learning_paths`, `learning_milestones`, `attendance_logs`, `schedule_changes`, `class_messages`, `reviews`, `notifications`) và **1 bảng hệ thống (`_prisma_migrations`)** do Prisma ORM tự động khởi tạo để quản lý lịch sử chuyển đổi cấu trúc cơ sở dữ liệu |
 
 ---
 
@@ -36,7 +36,7 @@ web-antigravity/
 ├── server/                     # Backend API (Node.js + Express + Prisma)
 │   ├── .env.example            # File biến môi trường mẫu cho Backend
 │   ├── prisma/
-│   │   ├── schema.prisma       # Định nghĩa 14 bảng & các Enum PostgreSQL
+│   │   ├── schema.prisma       # Định nghĩa 14 bảng nghiệp vụ & các Enum PostgreSQL (+ 1 bảng hệ thống _prisma_migrations)
 │   │   ├── migrations/         # Lịch sử Prisma Migrations chuẩn hóa
 │   │   └── seed.js             # Dữ liệu mẫu (Admin, 8 Gia sư ĐH Huế, 4 Học sinh, Lớp học...)
 │   ├── src/
