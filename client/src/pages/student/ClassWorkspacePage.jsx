@@ -21,9 +21,6 @@ import {
   CalendarClock,
   CalendarOff,
   CalendarCheck2,
-  RefreshCw,
-  ChevronDown,
-  ChevronUp,
   Award,
   History,
   XCircle,
@@ -134,7 +131,6 @@ export default function ClassWorkspacePage() {
     is_trial: false,
   });
   const [selectedScheduleSlot, setSelectedScheduleSlot] = useState(null);
-  const [showMakeupMatrix, setShowMakeupMatrix] = useState(false);
   const [creatingLog, setCreatingLog] = useState(false);
 
   const reviewSectionRef = useRef(null);
@@ -322,7 +318,6 @@ export default function ClassWorkspacePage() {
         is_trial: false,
       });
       setSelectedScheduleSlot(null);
-      setShowMakeupMatrix(false);
       await fetchClass();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Không thể tạo phiếu điểm danh.');
@@ -1458,19 +1453,6 @@ export default function ClassWorkspacePage() {
                       <CalendarClock className="h-4 w-4 text-indigo-600" />
                       Đúng lịch học đã chốt với Học sinh
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowMakeupMatrix((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 shadow-sm transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
-                    >
-                      <RefreshCw className="h-3 w-3" />
-                      <span>Dạy bù / Đổi sang ca rảnh khác</span>
-                      {showMakeupMatrix ? (
-                        <ChevronUp className="h-3.5 w-3.5" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5" />
-                      )}
-                    </button>
                   </div>
 
                   {chronologicalAgreedSchedules.length > 0 ? (
@@ -1540,8 +1522,8 @@ export default function ClassWorkspacePage() {
                     </div>
                   ) : (
                     <p className="mt-2 text-xs text-slate-500">
-                      Lớp chưa có lịch cố định — bạn có thể chọn ngày trực tiếp bên dưới hoặc mở
-                      bảng ca rảnh để chọn nhanh.
+                      Lớp chưa có lịch cố định — bạn có thể chọn ngày giảng dạy trực tiếp ở ô bên
+                      dưới.
                     </p>
                   )}
 
@@ -1607,132 +1589,6 @@ export default function ClassWorkspacePage() {
                           );
                         })}
                       </div>
-                    </div>
-                  )}
-
-                  {/* Collapsible Makeup / Alternate Availability Matrix */}
-                  {showMakeupMatrix && (
-                    <div className="mt-4 border-t border-indigo-100 pt-4">
-                      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-bold text-amber-800">
-                          Chọn ca dạy bù từ ma trận lịch rảnh còn lại của bạn ({makeupSlotsCount} ca
-                          rảnh khác)
-                        </p>
-                        <span className="text-[11px] text-slate-500">
-                          Bấm vào ô rảnh để tự động điền ngày gần nhất
-                        </span>
-                      </div>
-
-                      {tutorAvailability.length === 0 ? (
-                        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-                          Bạn chưa thiết lập Ma trận lịch rảnh trong hồ sơ Gia sư. Hãy chọn trực
-                          tiếp ngày dạy bù ở ô Ngày giảng dạy bên dưới.
-                        </p>
-                      ) : (
-                        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-                          <table className="w-full min-w-[520px] border-collapse text-center text-[11px]">
-                            <thead className="bg-slate-50">
-                              <tr className="border-b border-slate-200">
-                                <th className="w-36 border-r border-slate-200 px-3 py-2 text-left font-bold text-slate-600">
-                                  Khung giờ (6 ca)
-                                </th>
-                                {DAYS_OF_WEEK.map((d) => (
-                                  <th
-                                    key={d.value}
-                                    className="border-r border-slate-200 px-1.5 py-2 font-bold text-slate-600 last:border-r-0"
-                                  >
-                                    {d.short}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-200">
-                              {SHIFTS.map((shift) => (
-                                <tr key={shift.value}>
-                                  <td className="border-r border-slate-200 px-3 py-2 text-left">
-                                    <div className="whitespace-nowrap font-bold text-slate-700">
-                                      {shift.label}
-                                    </div>
-                                    <div className="whitespace-nowrap text-[10px] text-slate-400">
-                                      {shift.time}
-                                    </div>
-                                  </td>
-                                  {DAYS_OF_WEEK.map((d) => {
-                                    const slotKey = `${d.value}-${shift.value}`;
-                                    const isAgreedSlot = agreedKeySet.has(slotKey);
-                                    const isTutorFree = tutorAvailKeySet.has(slotKey);
-                                    const isMakeupPicked =
-                                      selectedScheduleSlot?.mode === 'MAKEUP' &&
-                                      selectedScheduleSlot?.day_of_week === d.value &&
-                                      selectedScheduleSlot?.shift === shift.value;
-
-                                    if (isAgreedSlot) {
-                                      return (
-                                        <td
-                                          key={slotKey}
-                                          className="border-r border-slate-200 p-1.5 last:border-r-0"
-                                        >
-                                          <button
-                                            type="button"
-                                            onClick={() =>
-                                              handleQuickSelectSchedule(
-                                                { day_of_week: d.value, shift: shift.value },
-                                                'AGREED'
-                                              )
-                                            }
-                                            className="flex h-8 w-full items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 text-[10px] font-bold text-indigo-700 hover:bg-indigo-100"
-                                            title="Ca học cố định của lớp"
-                                          >
-                                            Lịch chính
-                                          </button>
-                                        </td>
-                                      );
-                                    }
-
-                                    if (!isTutorFree) {
-                                      return (
-                                        <td
-                                          key={slotKey}
-                                          className="border-r border-slate-200 p-1.5 last:border-r-0"
-                                        >
-                                          <span className="flex h-8 w-full items-center justify-center rounded-lg bg-slate-100/70 text-[10px] text-slate-300">
-                                            —
-                                          </span>
-                                        </td>
-                                      );
-                                    }
-
-                                    return (
-                                      <td
-                                        key={slotKey}
-                                        className="border-r border-slate-200 p-1.5 last:border-r-0"
-                                      >
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            handleQuickSelectSchedule(
-                                              { day_of_week: d.value, shift: shift.value },
-                                              'MAKEUP'
-                                            )
-                                          }
-                                          className={`flex h-8 w-full items-center justify-center rounded-lg border text-[10px] font-bold transition-all ${
-                                            isMakeupPicked
-                                              ? 'border-amber-600 bg-amber-500 text-white shadow-sm'
-                                              : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-amber-400 hover:bg-amber-50 hover:text-amber-700'
-                                          }`}
-                                          title={`Chọn dạy bù: ${d.label} - Buổi ${shift.label}`}
-                                        >
-                                          {isMakeupPicked ? 'Đã chọn' : 'Dạy bù'}
-                                        </button>
-                                      </td>
-                                    );
-                                  })}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
                     </div>
                   )}
                 </div>
