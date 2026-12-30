@@ -1097,9 +1097,6 @@ export default function ClassWorkspacePage() {
                       >
                         {studentContact.phone}
                       </a>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
-                        Liên hệ Học sinh / Gia đình trước buổi dạy
-                      </p>
                     </div>
                   ) : (
                     <p className="mt-1.5 text-slate-500">Học sinh chưa cập nhật số điện thoại</p>
@@ -1121,7 +1118,7 @@ export default function ClassWorkspacePage() {
               <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 text-xs">
                 <div className="flex items-center gap-1.5 font-bold text-slate-800">
                   <School className="h-3.5 w-3.5 shrink-0 text-blue-600" />
-                  <span>Trường học &amp; Mục tiêu đầu vào</span>
+                  <span>Trường học &amp; Mục tiêu</span>
                 </div>
                 <div className="mt-1.5 space-y-1 text-slate-700">
                   <p>

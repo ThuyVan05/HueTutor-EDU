@@ -111,10 +111,15 @@ export default function RegisterPage() {
             <img
               src="/logo.png"
               alt="HueTutor EDU"
-              className="mx-auto h-16 w-auto object-contain md:h-20"
+              className="mx-auto h-10 w-auto object-contain md:h-11"
             />
           </Link>
-          <h1 className="mt-3 font-display text-2xl font-extrabold text-slate-900">
+          <img
+            src="/huetutor-mascot.png"
+            alt="Linh vật HueTutor EDU"
+            className="mx-auto my-1 h-40 w-auto object-contain drop-shadow-sm"
+          />
+          <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
             Đăng ký tài khoản mới
           </h1>
           <p className="mt-1.5 text-sm text-slate-500">

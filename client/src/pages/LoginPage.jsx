@@ -108,14 +108,19 @@ export default function LoginPage() {
       <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Login Form */}
         <div className="card p-8 lg:col-span-7">
-          <div className="flex flex-col items-center gap-3 text-center">
+          <div className="flex flex-col items-center gap-1.5 text-center">
             <Link to="/" className="flex items-center justify-center">
               <img
                 src="/logo.png"
                 alt="HueTutor EDU"
-                className="mx-auto h-16 w-auto object-contain md:h-20"
+                className="mx-auto h-10 w-auto object-contain md:h-11"
               />
             </Link>
+            <img
+              src="/huetutor-mascot.png"
+              alt="Linh vật HueTutor EDU"
+              className="mx-auto my-1 h-40 w-auto object-contain drop-shadow-sm"
+            />
             <div>
               <h1 className="font-display text-2xl font-extrabold text-slate-900">
                 Đăng nhập hệ thống

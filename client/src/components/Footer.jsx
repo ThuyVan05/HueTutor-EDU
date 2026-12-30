@@ -4,7 +4,7 @@ import { MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white">
+    <footer className="mt-16 bg-transparent">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="flex flex-col gap-2.5">
@@ -15,13 +15,13 @@ export default function Footer() {
                 className="h-11 w-auto object-contain md:h-12"
               />
             </Link>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs font-medium text-slate-700">
               Nền tảng EdTech xác thực thẻ sinh viên &amp; quản lý tiến độ học tập cá nhân hóa tại
               Thành phố Huế.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <MapPin className="h-4 w-4 text-blue-600" />
               Thành phố Huế

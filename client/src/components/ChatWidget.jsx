@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Bot, Send, X, Sparkles, RotateCcw } from 'lucide-react';
+import { Send, X, Sparkles, RotateCcw } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
 
 const QUICK_REPLIES = [
@@ -141,8 +141,12 @@ export default function ChatWidget() {
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 text-white">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-                <Bot className="h-5 w-5 text-white" />
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white p-0.5 shadow-sm">
+                <img
+                  src="/huetutor-mascot.png"
+                  alt="Trợ lý AI HueTutor"
+                  className="h-full w-full rounded-full object-contain"
+                />
                 <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-indigo-600" />
               </div>
               <div className="min-w-0 leading-tight">
@@ -186,8 +190,12 @@ export default function ChatWidget() {
                   className={`flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   {!isUser && (
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
-                      <Bot className="h-4 w-4" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-indigo-100 bg-white p-0.5 shadow-sm">
+                      <img
+                        src="/huetutor-mascot.png"
+                        alt="Trợ lý AI HueTutor"
+                        className="h-full w-full object-contain"
+                      />
                     </div>
                   )}
                   <div
@@ -225,8 +233,12 @@ export default function ChatWidget() {
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex items-end gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
-                  <Bot className="h-4 w-4" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-indigo-100 bg-white p-0.5 shadow-sm">
+                  <img
+                    src="/huetutor-mascot.png"
+                    alt="Trợ lý AI HueTutor"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-500 shadow-sm">
                   <span className="flex gap-1">
@@ -274,9 +286,21 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? 'Đóng Trợ lý AI HueTutor' : 'Mở Trợ lý AI HueTutor'}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-600/35 transition-all duration-200 hover:scale-105 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300"
+        className={`group relative flex items-center justify-center rounded-full transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 ${
+          isOpen
+            ? 'h-14 w-14 bg-indigo-600 text-white shadow-lg shadow-indigo-600/35 hover:bg-indigo-700'
+            : 'h-16 w-16 border-2 border-white bg-gradient-to-br from-indigo-50 via-white to-blue-50 p-1 shadow-xl shadow-indigo-600/30 ring-2 ring-indigo-500/40 hover:ring-indigo-600'
+        }`}
       >
-        {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
+        {isOpen ? (
+          <X className="h-6 w-6" />
+        ) : (
+          <img
+            src="/huetutor-mascot.png"
+            alt="Trợ lý AI HueTutor"
+            className="h-full w-full rounded-full object-contain"
+          />
+        )}
 
         {/* Online Green Status Dot */}
         {!isOpen && (

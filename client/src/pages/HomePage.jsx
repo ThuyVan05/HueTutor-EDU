@@ -5,7 +5,6 @@ import {
   SlidersHorizontal,
   ShieldCheck,
   Sparkles,
-  BookOpenCheck,
   RotateCcw,
   GraduationCap,
   CheckCircle2,
@@ -85,118 +84,72 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Light Modern EdTech Hero Banner */}
-      <section className="relative overflow-hidden border-b border-indigo-100/80 bg-gradient-to-br from-blue-50 via-indigo-50/70 to-white">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl" />
-          <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-blue-200/30 blur-3xl" />
-        </div>
+      {/* Light Modern EdTech Hero Banner seamlessly unified over global Hue Ngo Mon background */}
+      <section className="relative overflow-hidden">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8 lg:pb-8 lg:pt-11">
+          <div className="max-w-3xl text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>Nền tảng Kết nối Gia sư Sinh viên Đại học Huế • Xác thực 100%</span>
+            </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/90 px-4 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-                <span>Nền tảng Kết nối Gia sư Sinh viên Đại học Huế • Xác thực 100%</span>
-              </div>
+            <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.22] tracking-tight text-slate-900 sm:text-4xl lg:text-[42px]">
+              Kết nối{' '}
+              <span className="text-indigo-700">
+                Gia sư Sinh viên <span className="whitespace-nowrap">Đại học Huế</span>
+              </span>{' '}
+              <br className="hidden lg:inline" />
+              &amp; Quản lý Tiến độ Học tập
+            </h1>
 
-              <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                Kết nối Gia sư Sinh viên{' '}
-                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  ĐH Huế
-                </span>{' '}
-                &amp; Quản lý Tiến độ Học tập
-              </h1>
+            <p className="mt-3.5 max-w-lg text-[15px] font-medium leading-relaxed text-slate-600">
+              Đồng hành cùng Học sinh Trung học phổ thông (Lớp 10, 11, 12) &amp; Phụ huynh tại Thành
+              phố Huế với đội ngũ gia sư sinh viên Đại học Huế đã xác thực định danh. Trải nghiệm
+              học thử 1 buổi và theo dõi tiến độ học tập từng buổi.
+            </p>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-                Đồng hành cùng Học sinh Trung học phổ thông (Lớp 10, 11, 12) &amp; Phụ huynh tại
-                Thành phố Huế với đội ngũ gia sư sinh viên Đại học Huế đã xác thực định danh. Trải
-                nghiệm học thử 1 buổi và theo dõi kế hoạch, tiến độ học tập từng buổi.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {user?.role === 'STUDENT' ? (
-                  <Link to="/student/requests" className="btn-primary px-5 py-3">
-                    <Sparkles className="h-4 w-4" />
-                    Tạo yêu cầu &amp; Lộ trình học tập
+            {/* Nút hành động ngang hàng gọn gàng cùng 2 nhãn tin cậy */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+              {user?.role === 'STUDENT' ? (
+                <Link to="/student/requests" className="btn-primary px-4 py-2 text-sm">
+                  <Sparkles className="h-4 w-4" />
+                  Tạo yêu cầu tìm gia sư
+                </Link>
+              ) : !user ? (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link to="/register" className="btn-primary px-4 py-2 text-sm">
+                    <GraduationCap className="h-4 w-4" />
+                    Đăng ký miễn phí
                   </Link>
-                ) : !user ? (
-                  <>
-                    <Link to="/register" className="btn-primary px-5 py-3">
-                      <GraduationCap className="h-4 w-4" />
-                      Đăng ký miễn phí
-                    </Link>
-                    <Link to="/login" className="btn-secondary px-5 py-3">
-                      Trải nghiệm tài khoản Demo
-                    </Link>
-                  </>
-                ) : null}
-              </div>
+                  <Link
+                    to="/login"
+                    className="btn-secondary bg-white/95 px-4 py-2 text-sm shadow-sm"
+                  >
+                    Đăng nhập
+                  </Link>
+                </div>
+              ) : null}
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-semibold text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                   Học thử 1 buổi trước khi chốt lớp
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-blue-600" />
+                  <MapPin className="h-4 w-4 shrink-0 text-indigo-600" />
                   Phủ khắp các phường tại TP. Huế
                 </span>
-              </div>
-            </div>
-
-            {/* 3 Clean Value Cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-              <div className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-900">Xác thực Thẻ Sinh viên ĐH Huế</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    Đối chiếu MSSV, email .edu.vn và ảnh thẻ sinh viên bảo mật trước khi cấp huy hiệu
-                    tin cậy.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-900">Quản lý Tiến độ Học tập</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    AI gợi ý nội dung trọng tâm &amp; bài tập rèn luyện trước từng buổi học, bám sát
-                    học lực hiện tại và mục tiêu THPT của học sinh.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <BookOpenCheck className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-900">
-                    Điểm danh &amp; Thống kê Buổi học Minh bạch
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    Phụ huynh / Học sinh xác nhận sau mỗi buổi dạy, hệ thống thống kê rõ ràng số
-                    buổi thực học để hai bên tự đối soát trực tiếp.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Prominent Floating Search & Filter Bar */}
-      <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Detailed Filter Bar seamlessly connected below Hero */}
+      <section className="relative z-10 mx-auto mt-0 max-w-7xl px-4 sm:px-6 lg:px-8">
         <form
           onSubmit={handleSearchSubmit}
-          className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-lg shadow-slate-900/5"
+          className="rounded-3xl border border-white/60 bg-white/85 p-6 shadow-lg shadow-indigo-900/5 backdrop-blur-md"
         >
           {/* Header + Quick Subject Pills */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">

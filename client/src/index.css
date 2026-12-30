@@ -8,7 +8,12 @@
   }
   body {
     font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    @apply bg-slate-50 text-slate-800 antialiased;
+    background-image: url('/hue-hero-bg.png');
+    background-size: cover;
+    background-position: right bottom;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    @apply bg-white text-slate-800 antialiased;
   }
   h1, h2, h3, h4 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
@@ -29,12 +34,12 @@
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-rose-700 hover:shadow focus:outline-none focus:ring-2 focus:ring-rose-500/40 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .input-field {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100;
+    @apply w-full rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100;
   }
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all;
+    @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition-all;
   }
   .card-hover {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md;
+    @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md;
   }
 }

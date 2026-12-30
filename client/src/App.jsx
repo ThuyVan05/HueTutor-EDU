@@ -31,9 +31,13 @@ import AdminReviewsPage from './pages/admin/AdminReviewsPage';
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <Navbar />
-      <main className="flex-1">
+    <div
+      className="min-h-screen bg-cover bg-right-bottom bg-fixed bg-no-repeat"
+      style={{ backgroundImage: "url('/hue-hero-bg.png')" }}
+    >
+      <div className="flex min-h-screen flex-col bg-white/70">
+        <Navbar />
+        <main className="flex-1">
         <Routes>
           {/* Public routes */}
           <Route path="/" element={<HomePage />} />
@@ -205,9 +209,10 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </main>
-      <Footer />
-      <ChatWidget />
+        </main>
+        <Footer />
+        <ChatWidget />
+      </div>
     </div>
   );
 }

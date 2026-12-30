@@ -348,7 +348,7 @@ export default function MessagesPage() {
       </div>
 
       {/* Main 2-Column Chat Container */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-md">
         {loadingConversations ? (
           <div className="flex h-[540px] flex-col items-center justify-center gap-3 text-slate-500">
             <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />

@@ -270,9 +270,6 @@ export default function StudentRequestsPage() {
               onChange={(e) => setForm((f) => ({ ...f, offered_rate: Number(e.target.value) }))}
               className="input-field"
             />
-            <p className="mt-1 text-[11px] text-slate-400">
-              Phổ biến tại TP. Huế: 100.000đ – 170.000đ / buổi (1,5 giờ).
-            </p>
           </div>
 
           <div>
