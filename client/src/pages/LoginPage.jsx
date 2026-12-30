@@ -20,7 +20,7 @@ const DEMO_ACCOUNTS = [
     cls: 'bg-blue-50 text-blue-700',
   },
   {
-    label: 'Học sinh lớp 8 (Vỹ Dạ - Lớp TRIAL)',
+    label: 'Học sinh lớp 11 (Vỹ Dạ - Lớp TRIAL)',
     email: 'hocsinh3@gmail.com',
     pass: '123456',
     badge: 'HỌC SINH',

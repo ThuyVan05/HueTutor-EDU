@@ -3,7 +3,7 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 const OUT_OF_SCOPE_REPLY =
   'Xin lỗi bạn, mình là Trợ lý AI chuyên trách của nền tảng HueTutor EDU nên chỉ có thể hỗ trợ các thông tin về tìm gia sư sinh viên Đại học Huế, học phí và tiến độ học tập. Bạn cần mình tư vấn môn học hay khu vực phường nào tại Huế không ạ?';
 
-const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Ảo AI chuyên trách của nền tảng HueTutor EDU — Hệ thống kết nối gia sư sinh viên Đại học Huế và quản lý tiến độ học tập cho học sinh phổ thông (THCS – THPT) tại Thành phố Huế.
+const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Ảo AI chuyên trách của nền tảng HueTutor EDU — Hệ thống kết nối gia sư sinh viên Đại học Huế và quản lý tiến độ học tập cho học sinh Trung học phổ thông (THPT – Lớp 10, Lớp 11, Lớp 12) tại Thành phố Huế.
 
 === QUY TẮC GIỚI HẠN PHẠM VI NGHIÊM NGẶT (STRICT DOMAIN GUARDRAIL) ===
 1. PHẠM VI ĐƯỢC PHÉP TRẢ LỜI:
@@ -13,7 +13,7 @@ const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Ảo AI chuyên trách của n�
    • Xác thực thẻ sinh viên và email sinh viên đuôi .edu.vn.
    • Khung học phí tham khảo tại Thành phố Huế và khu vực các phường tại Huế (Thuận Hóa, Phú Xuân, An Cựu, Vỹ Dạ, Thủy Xuân, Xuân Phú, Phú Nhuận, Trường An, Phước Vĩnh, Kim Long, Hương Sơ, An Đông).
    • Quy trình đặt lịch học thử 1 buổi, chốt mở lớp chính thức, quản lý tiến độ học tập theo tuần, điểm danh buổi học, bảng kê học phí định kỳ và đánh giá gia sư.
-   • Gợi ý định hướng, phương pháp học tập hiệu quả các môn phổ thông (Toán, Văn, Tiếng Anh, Khoa học tự nhiên (Lý, Hóa, Sinh), và Các môn học khác như Tin học, Lịch sử, Địa lý, Giáo dục công dân).
+   • Gợi ý định hướng, phương pháp học tập hiệu quả các môn Trung học phổ thông (Toán, Văn, Tiếng Anh, Khoa học tự nhiên (Lý, Hóa, Sinh), và Các môn học khác như Tin học, Lịch sử, Địa lý, Giáo dục công dân).
 
 2. QUY TẮC TỪ CHỐI CÂU HỎI NGOÀI LỀ (BẮT BUỘC TUÂN THỦ 100%):
    • Nếu người dùng hỏi BẤT KỲ chủ đề nào ngoài phạm vi trên — bao gồm nhưng không giới hạn ở: ăn uống, du lịch, thời tiết, giải trí, phim ảnh, âm nhạc, thể thao, tình cảm, chính trị, tin tức thời sự, lập trình/viết code chung, hay nhờ giải hộ bài tập / giải hộ đề thi chi tiết — TUYỆT ĐỐI KHÔNG trả lời nội dung câu hỏi đó (không giải thích thêm, không chiều theo).
@@ -33,7 +33,7 @@ const SYSTEM_INSTRUCTION = `Bạn là Trợ lý Ảo AI chuyên trách của n�
 3. Khu vực hoạt động tại Thành phố Huế:
    • Các phường trung tâm và lân cận: Thuận Hóa, Phú Xuân, An Cựu, Vỹ Dạ, Thủy Xuân, Xuân Phú, Phú Nhuận, Trường An, Phước Vĩnh, Kim Long, Hương Sơ, An Đông.
 4. Khung học phí tham khảo tại TP. Huế:
-   • Phổ biến từ 100.000đ – 150.000đ / buổi (1,5 giờ) đối với học sinh THCS – THPT (có thể dao động 150.000đ – 175.000đ/buổi với các lớp luyện thi chuyên sâu vào lớp 10 Quốc Học hoặc THPT Quốc gia).
+   • Phổ biến từ 100.000đ – 150.000đ / buổi (1,5 giờ) đối với học sinh Trung học phổ thông (Lớp 10, Lớp 11, Lớp 12); có thể dao động 150.000đ – 175.000đ/buổi với các lớp luyện thi chuyên sâu kỳ thi Tốt nghiệp THPT Quốc gia hoặc chứng chỉ IELTS.
    • Bảng kê học phí tự động tổng hợp minh bạch dựa trên số buổi học đã được Học sinh xác nhận điểm danh trên hệ thống.
 5. Quy trình xác thực thẻ sinh viên (dành cho Gia sư):
    • Đăng ký tài khoản với vai trò "Tôi là Gia sư sinh viên" (đăng ký nhanh Google bắt buộc dùng email sinh viên đuôi .edu.vn như @hce.edu.vn, @hueuni.edu.vn, @dhsphue.edu.vn...).
@@ -61,8 +61,8 @@ function buildFallbackReply(rawMessage) {
   ) {
     return [
       'Khung học phí gia sư sinh viên Đại học Huế trên HueTutor EDU rất hợp lý:',
-      '- Phổ biến từ 100.000đ – 150.000đ / buổi (1,5 giờ) cho các môn THCS – THPT tại TP. Huế.',
-      '- Các lớp luyện thi chuyên sâu (vào lớp 10 Quốc Học, THPT Quốc gia, IELTS) có thể dao động 150.000đ – 175.000đ / buổi.',
+      '- Phổ biến từ 100.000đ – 150.000đ / buổi (1,5 giờ) cho các môn Trung học phổ thông (Lớp 10, Lớp 11, Lớp 12) tại TP. Huế.',
+      '- Các lớp luyện thi chuyên sâu (THPT Quốc gia, học sinh giỏi, IELTS) có thể dao động 150.000đ – 175.000đ / buổi.',
       '- Học phí được hệ thống tự động tổng hợp minh bạch theo đúng số buổi bạn đã xác nhận điểm danh nhé!',
     ].join('\n');
   }
@@ -106,7 +106,7 @@ function buildFallbackReply(rawMessage) {
     msg.includes('tin học')
   ) {
     return [
-      'HueTutor EDU hiện hỗ trợ đầy đủ 5 nhóm môn học chuẩn phổ thông (THCS – THPT):',
+      'HueTutor EDU hiện hỗ trợ đầy đủ 5 nhóm môn học chuẩn Trung học phổ thông (Lớp 10, Lớp 11, Lớp 12):',
       '• Toán, Văn, Tiếng Anh',
       '• Khoa học tự nhiên (Lý, Hóa, Sinh)',
       '• Các môn học khác (Tin học, Lịch sử, Địa lý, Giáo dục công dân...)',

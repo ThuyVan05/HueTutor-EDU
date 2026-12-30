@@ -117,11 +117,11 @@ export default function StudentProfilePage() {
           </div>
           <div>
             <h1 className="font-display text-2xl font-extrabold text-slate-900">
-              Hồ sơ Học sinh tại TP. Huế
+              Hồ sơ Học sinh / Phụ huynh
             </h1>
             <p className="mt-0.5 text-sm text-slate-500">
-              Hoàn thiện thông tin cá nhân &amp; địa chỉ học tập để kết nối nhanh với gia sư sinh
-              viên Đại học Huế.
+              Tài khoản dùng chung cho Học sinh THPT (Lớp 10, 11, 12) và Phụ huynh tại TP. Huế để
+              tìm gia sư và theo dõi tiến độ từng buổi học.
             </p>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function StudentProfilePage() {
             <div>
               <label className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-700">
                 <Phone className="h-3.5 w-3.5 text-indigo-600" />
-                <span>Số điện thoại liên hệ *</span>
+                <span>Số điện thoại liên hệ (Phụ huynh / Học sinh) *</span>
               </label>
               <input
                 type="tel"
@@ -235,7 +235,7 @@ export default function StudentProfilePage() {
             <div>
               <label className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-700">
                 <GraduationCap className="h-3.5 w-3.5 text-indigo-600" />
-                <span>Cấp lớp đang học (THCS / THPT) *</span>
+                <span>Khối lớp đang học (THPT) *</span>
               </label>
               <select
                 value={form.student_grade}
@@ -306,7 +306,7 @@ export default function StudentProfilePage() {
                 type="text"
                 value={form.school_name}
                 onChange={(e) => setForm((f) => ({ ...f, school_name: e.target.value }))}
-                placeholder="VD: THPT Hai Bà Trưng, THPT Chuyên Quốc Học, THCS Nguyễn Tri Phương..."
+                placeholder="VD: THPT Hai Bà Trưng, THPT Chuyên Quốc Học, THPT Nguyễn Huệ..."
                 className="input-field"
               />
             </div>
@@ -320,7 +320,7 @@ export default function StudentProfilePage() {
                 rows={3}
                 value={form.learning_goal}
                 onChange={(e) => setForm((f) => ({ ...f, learning_goal: e.target.value }))}
-                placeholder="VD: Nâng điểm trung bình môn Toán & Tiếng Anh lên 8.5+, ôn thi vào lớp 10 hoặc kỳ thi THPT Quốc gia..."
+                placeholder="VD: Nâng điểm trung bình môn Toán & Tiếng Anh lên 8.5+, ôn thi học kỳ hoặc kỳ thi Tốt nghiệp THPT Quốc gia..."
                 className="input-field"
               />
             </div>

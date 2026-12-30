@@ -56,7 +56,7 @@ export default function TutorDetailPage() {
 
   const [bookingForm, setBookingForm] = useState({
     subject: '',
-    grade_level: 'THPT',
+    grade_level: 'Lớp 10',
     trial_date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
     agreed_schedules: [],
     current_level: '',
@@ -75,7 +75,7 @@ export default function TutorDetailPage() {
         setBookingForm((prev) => ({
           ...prev,
           subject: data.subjects?.[0] || 'Toán',
-          grade_level: data.grade_levels?.[0] || 'THPT',
+          grade_level: data.grade_levels?.[0] || 'Lớp 10',
         }));
       } catch (err) {
         toast.error(err.response?.data?.message || 'Không tìm thấy gia sư.');
@@ -268,7 +268,7 @@ export default function TutorDetailPage() {
                     key={g}
                     className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700"
                   >
-                    Cấp {g}
+                    {g}
                   </span>
                 ))}
               </div>
@@ -427,7 +427,7 @@ export default function TutorDetailPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                    Cấp học
+                    Khối lớp (THPT)
                   </label>
                   <select
                     value={bookingForm.grade_level}
@@ -530,53 +530,25 @@ export default function TutorDetailPage() {
                   rows={2}
                   value={bookingForm.learning_goal}
                   onChange={(e) => setBookingForm((f) => ({ ...f, learning_goal: e.target.value }))}
-                  placeholder="Ví dụ: Đạt 8.5+ thi vào lớp 10 hoặc thi THPT..."
+                  placeholder="Ví dụ: Đạt 8.5+ kiểm tra học kỳ hoặc kỳ thi Tốt nghiệp THPT Quốc gia..."
                   className="input-field"
                 />
               </div>
 
-              <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3.5">
-                <label className="flex cursor-pointer items-start gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={bookingForm.auto_generate_path}
-                    onChange={(e) =>
-                      setBookingForm((f) => ({ ...f, auto_generate_path: e.target.checked }))
-                    }
-                    className="mt-0.5 h-4 w-4 rounded border-indigo-400 text-indigo-600"
-                  />
-                  <span className="text-xs leading-relaxed text-indigo-950">
-                    <strong>Tự động tạo lộ trình cá nhân</strong> ngay khi đặt lịch học thử
-                  </span>
-                </label>
-                {bookingForm.auto_generate_path && (
-                  <div className="mt-2.5 flex items-center justify-between gap-2 pl-6">
-                    <span className="text-xs font-medium text-indigo-700">Độ dài lộ trình:</span>
-                    <select
-                      value={bookingForm.weeks}
-                      onChange={(e) =>
-                        setBookingForm((f) => ({ ...f, weeks: Number(e.target.value) }))
-                      }
-                      className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-800"
-                    >
-                      {[4, 5, 6, 7, 8].map((w) => (
-                        <option key={w} value={w}>
-                          {w} tuần
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
+              <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 text-xs leading-relaxed text-indigo-950">
+                Sau khi đặt lịch học thử, Gia sư sẽ xác nhận lịch dạy và có thể sử dụng{' '}
+                <strong>AI gợi ý kế hoạch từng buổi học</strong> để chuẩn bị nội dung trọng tâm
+                cho buổi dạy thử đầu tiên.
               </div>
 
               <button type="submit" disabled={submitting} className="btn-primary w-full py-3">
                 <CheckCircle2 className="h-4 w-4" />
-                {submitting ? 'Đang tạo lớp học thử & lộ trình...' : 'Xác nhận đặt lịch Học thử'}
+                {submitting ? 'Đang đặt lịch học thử...' : 'Xác nhận đặt lịch Học thử'}
               </button>
 
               {!user && (
                 <p className="text-center text-xs text-slate-500">
-                  Cần đăng nhập tài khoản Học sinh để đặt lịch.{' '}
+                  Cần đăng nhập tài khoản Học sinh / Phụ huynh để đặt lịch.{' '}
                   <Link to="/login" className="font-semibold text-indigo-600 hover:underline">
                     Đăng nhập ngay
                   </Link>

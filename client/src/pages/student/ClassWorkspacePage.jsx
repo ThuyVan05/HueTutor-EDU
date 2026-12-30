@@ -30,6 +30,7 @@ import {
   Target,
   ShieldCheck,
   MessageCircle,
+  Pencil,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
@@ -117,8 +118,19 @@ export default function ClassWorkspacePage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('learning_path');
 
-  const [aiWeeks, setAiWeeks] = useState(6);
-  const [aiGenerating, setAiGenerating] = useState(false);
+  // AI Gợi ý kế hoạch buổi học tiếp theo & Tự thêm kế hoạch buổi học
+  const [sessionPlanOpen, setSessionPlanOpen] = useState(false);
+  const [suggestingPlan, setSuggestingPlan] = useState(false);
+  const [savingSessionPlan, setSavingSessionPlan] = useState(false);
+  const [sessionPlanForm, setSessionPlanForm] = useState({
+    session_number: 1,
+    session_title: '',
+    key_concepts: '',
+    practice_exercises: '',
+    tutor_note: '',
+    source: '',
+    generated_by_ai: false,
+  });
 
   const [milestoneEdits, setMilestoneEdits] = useState({});
   const [savingMilestoneId, setSavingMilestoneId] = useState(null);
@@ -161,6 +173,12 @@ export default function ClassWorkspacePage() {
   const [confirmingTrial, setConfirmingTrial] = useState(false);
   const [officialModalOpen, setOfficialModalOpen] = useState(false);
   const [activatingOfficial, setActivatingOfficial] = useState(false);
+
+  // Điều chỉnh mức học phí tham khảo 2 chiều trong lớp
+  const [rateModalOpen, setRateModalOpen] = useState(false);
+  const [rateForm, setRateForm] = useState({ proposed_rate: '', reason: '' });
+  const [submittingRateProposal, setSubmittingRateProposal] = useState(false);
+  const [respondingRateProposal, setRespondingRateProposal] = useState(false);
 
   const fetchClass = useCallback(async () => {
     try {
@@ -260,18 +278,161 @@ export default function ClassWorkspacePage() {
     }
   };
 
-  const handleGenerateAiPath = async () => {
-    setAiGenerating(true);
+  const openRateModal = () => {
+    setRateForm({
+      proposed_rate: String(classData?.rate_per_session || 150000),
+      reason: '',
+    });
+    setRateModalOpen(true);
+  };
+
+  const handleSubmitRateProposal = async (e) => {
+    e.preventDefault();
+    const numericRate = Math.round(Number(rateForm.proposed_rate));
+    if (!Number.isFinite(numericRate) || numericRate < 50000 || numericRate > 5000000) {
+      toast.error('Mức học phí đề xuất không hợp lệ (từ 50.000đ đến 5.000.000đ/buổi).');
+      return;
+    }
+    if (numericRate === Number(classData?.rate_per_session)) {
+      toast.error('Mức học phí mới phải khác mức học phí tham khảo hiện tại.');
+      return;
+    }
+    if (rateForm.reason.trim().length < 3) {
+      toast.error('Vui lòng nhập ghi chú lý do điều chỉnh mức học phí.');
+      return;
+    }
+
+    setSubmittingRateProposal(true);
     try {
-      const res = await axiosClient.post(`/classes/${id}/learning-path/generate`, {
-        weeks: aiWeeks,
+      const res = await axiosClient.post(`/classes/${id}/rate-proposal`, {
+        proposed_rate: numericRate,
+        reason: rateForm.reason.trim(),
       });
-      toast.success(res.data.message);
-      fetchClass();
+      toast.success(res.data?.message || 'Đã gửi đề xuất điều chỉnh mức học phí!');
+      setRateModalOpen(false);
+      await fetchClass();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Lỗi tạo lộ trình học tập.');
+      toast.error(err.response?.data?.message || 'Không thể gửi đề xuất điều chỉnh mức học phí.');
     } finally {
-      setAiGenerating(false);
+      setSubmittingRateProposal(false);
+    }
+  };
+
+  const handleRespondRateProposal = async (decision) => {
+    setRespondingRateProposal(true);
+    try {
+      const res = await axiosClient.patch(`/classes/${id}/rate-proposal/respond`, { decision });
+      toast.success(res.data?.message || 'Đã phản hồi đề xuất điều chỉnh mức học phí.');
+      await fetchClass();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể xử lý đề xuất mức học phí.');
+    } finally {
+      setRespondingRateProposal(false);
+    }
+  };
+
+  const handleCancelRateProposal = async () => {
+    setRespondingRateProposal(true);
+    try {
+      const res = await axiosClient.delete(`/classes/${id}/rate-proposal`);
+      toast.success(res.data?.message || 'Đã thu hồi đề xuất điều chỉnh mức học phí.');
+      await fetchClass();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể thu hồi đề xuất.');
+    } finally {
+      setRespondingRateProposal(false);
+    }
+  };
+
+  const getNextSessionNumber = () => {
+    const list = classData?.learning_path?.milestones || [];
+    const maxNum = list.reduce((m, item) => Math.max(m, Number(item.week_number) || 0), 0);
+    return maxNum + 1;
+  };
+
+  const handleSuggestNextSessionPlan = async () => {
+    setSuggestingPlan(true);
+    try {
+      const res = await axiosClient.post(`/classes/${id}/next-session-plan/suggest`);
+      const d = res.data?.data || {};
+      setSessionPlanForm({
+        session_number: d.session_number || getNextSessionNumber(),
+        session_title: d.session_title || '',
+        key_concepts: d.key_concepts || '',
+        practice_exercises: d.practice_exercises || '',
+        tutor_note: '',
+        source: d.source || '',
+        generated_by_ai: true,
+      });
+      setSessionPlanOpen(true);
+      toast.success(
+        res.data?.message || 'AI đã gợi ý kế hoạch buổi học tiếp theo — bạn có thể chỉnh sửa trước khi lưu!'
+      );
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể tạo gợi ý kế hoạch buổi học tiếp theo.');
+    } finally {
+      setSuggestingPlan(false);
+    }
+  };
+
+  const handleOpenManualSessionPlan = () => {
+    setSessionPlanForm({
+      session_number: getNextSessionNumber(),
+      session_title: '',
+      key_concepts: '',
+      practice_exercises: '',
+      tutor_note: '',
+      source: 'manual',
+      generated_by_ai: false,
+    });
+    setSessionPlanOpen(true);
+  };
+
+  const handleSaveNextSessionPlan = async (e) => {
+    e.preventDefault();
+    if (!sessionPlanForm.session_title.trim()) {
+      toast.error('Vui lòng nhập chủ đề buổi học.');
+      return;
+    }
+    if (!sessionPlanForm.key_concepts.trim() && !sessionPlanForm.practice_exercises.trim()) {
+      toast.error('Vui lòng nhập kiến thức trọng tâm hoặc bài tập rèn luyện.');
+      return;
+    }
+
+    setSavingSessionPlan(true);
+    try {
+      const res = await axiosClient.post(`/classes/${id}/milestones`, {
+        week_number: sessionPlanForm.session_number,
+        topic_title: sessionPlanForm.session_title.trim(),
+        key_concepts: sessionPlanForm.key_concepts.trim(),
+        practice_exercises: sessionPlanForm.practice_exercises.trim(),
+        tutor_note: sessionPlanForm.tutor_note.trim() || null,
+        generated_by_ai: sessionPlanForm.generated_by_ai,
+      });
+      toast.success(res.data?.message || 'Đã lưu kế hoạch buổi học để Phụ huynh / Học sinh xem trước!');
+      setSessionPlanOpen(false);
+      await fetchClass();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể lưu kế hoạch buổi học.');
+    } finally {
+      setSavingSessionPlan(false);
+    }
+  };
+
+  const handleQuickCompleteMilestone = async (milestone) => {
+    setSavingMilestoneId(milestone.id);
+    try {
+      const note = milestoneEdits[milestone.id]?.tutor_note ?? milestone.tutor_note ?? '';
+      await axiosClient.patch(`/classes/${id}/milestones/${milestone.id}`, {
+        status: 'COMPLETED',
+        tutor_note: note,
+      });
+      toast.success(`Đã đánh dấu hoàn thành Buổi/Mục ${milestone.week_number}!`);
+      await fetchClass();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Không thể cập nhật trạng thái hoàn thành.');
+    } finally {
+      setSavingMilestoneId(null);
     }
   };
 
@@ -615,6 +776,30 @@ export default function ClassWorkspacePage() {
                 Phường {classData.student?.ward || 'Huế'})
               </span>
             </div>
+
+            {/* Học phí tham khảo thỏa thuận & nút điều chỉnh dành cho Gia sư */}
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-900">
+                <Wallet className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <span>Học phí tham khảo thỏa thuận:</span>
+                <strong className="text-sm font-extrabold text-emerald-700">
+                  {formatCurrencyVND(classData.rate_per_session)}/buổi
+                </strong>
+              </div>
+              {isTutor && !['CANCELLED', 'COMPLETED'].includes(classData.status) && (
+                <button
+                  type="button"
+                  onClick={openRateModal}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  <span>Điều chỉnh mức học phí</span>
+                </button>
+              )}
+              <span className="text-[11px] text-slate-400">
+                (Hai bên tự đối soát &amp; thanh toán trực tiếp theo số buổi thực học)
+              </span>
+            </div>
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -726,6 +911,94 @@ export default function ClassWorkspacePage() {
             )}
           </div>
         </div>
+
+        {/* Pending Reference Tuition Rate Adjustment Proposal Banner */}
+        {classData.pending_rate_proposal &&
+          Number(classData.pending_rate_proposal.proposed_rate) > 0 && (
+            <div className="mt-5 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 shadow-sm">
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                <div className="min-w-0 flex-1 space-y-1.5 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      <Wallet className="h-3 w-3" />
+                      Đề xuất điều chỉnh học phí tham khảo
+                    </span>
+                    <span className="text-[11px] text-amber-800">
+                      Gia sư <strong>{classData.pending_rate_proposal.requested_by_name || classData.tutor?.user?.full_name}</strong> gửi ngày{' '}
+                      {formatDateVN(classData.pending_rate_proposal.created_at)}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="text-slate-600 line-through">
+                      {formatCurrencyVND(
+                        classData.pending_rate_proposal.previous_rate ?? classData.rate_per_session
+                      )}
+                      /buổi
+                    </span>
+                    <span className="font-bold text-amber-700">→</span>
+                    <span className="font-extrabold text-emerald-700">
+                      {formatCurrencyVND(classData.pending_rate_proposal.proposed_rate)}/buổi
+                    </span>
+                  </div>
+
+                  {classData.pending_rate_proposal.reason && (
+                    <p className="text-slate-700">
+                      <strong className="text-slate-900">Lý do điều chỉnh:</strong>{' '}
+                      {classData.pending_rate_proposal.reason}
+                    </p>
+                  )}
+
+                  <p className="text-[11px] text-amber-900/80">
+                    {isStudent
+                      ? 'Khi bấm xác nhận, mức học phí tham khảo thỏa thuận của lớp sẽ được cập nhật và tự động ghi lại một dòng xác nhận trong khung chat của lớp.'
+                      : 'Đang chờ Phụ huynh / Học sinh xác nhận. Mức học phí tham khảo chỉ thay đổi sau khi được xác nhận.'}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {isStudent && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={respondingRateProposal}
+                        onClick={() => handleRespondRateProposal('APPROVED')}
+                        className="btn-success px-3.5 py-2 text-xs"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>
+                          {respondingRateProposal
+                            ? 'Đang xác nhận...'
+                            : 'Xác nhận mức học phí mới'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={respondingRateProposal}
+                        onClick={() => handleRespondRateProposal('REJECTED')}
+                        className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+                      >
+                        <XCircle className="h-4 w-4" />
+                        <span>Từ chối</span>
+                      </button>
+                    </>
+                  )}
+
+                  {isTutor && (
+                    <button
+                      type="button"
+                      disabled={respondingRateProposal}
+                      onClick={handleCancelRateProposal}
+                      className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-800 transition hover:bg-amber-100 disabled:opacity-50"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      <span>Thu hồi đề xuất</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
         {/* Student Contact & Teaching Location Card for Tutor / Admin */}
         {(isTutor || user?.role === 'ADMIN') && (
@@ -1116,21 +1389,33 @@ export default function ClassWorkspacePage() {
           )}
         </div>
 
-        {/* Summary KPI Strip */}
+        {/* Summary KPI Strip — Thống kê tiến độ & số buổi thực học (không tính tổng tiền) */}
         <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-indigo-700">
-              Tiến độ lộ trình
+              Tiến độ học tập
             </p>
             <p className="mt-1 font-display text-2xl font-extrabold text-indigo-950">
               {stats.progress_percent || 0}%
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              {stats.completed_milestones || 0}/{stats.total_milestones || 0} tuần hoàn thành
+              {stats.completed_milestones || 0} / {stats.total_milestones || 0} buổi đã lập
             </p>
           </div>
 
-          <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
+              Tổng buổi đã ghi nhận
+            </p>
+            <p className="mt-1 font-display text-2xl font-extrabold text-slate-900">
+              {logs.length} buổi
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Tổng {stats.total_confirmed_hours || 0} giờ đã xác nhận
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">
               Buổi đã xác nhận
             </p>
@@ -1138,32 +1423,19 @@ export default function ClassWorkspacePage() {
               {stats.confirmed_sessions || 0} buổi
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Tổng {stats.total_confirmed_hours || 0} giờ học
+              Phụ huynh / Học sinh đã xác nhận
             </p>
           </div>
 
-          <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-blue-700">
-              Đơn giá mỗi buổi
+          <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-800">
+              Buổi chờ xác nhận
             </p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-blue-900">
-              {formatCurrencyVND(classData.rate_per_session)}
+            <p className="mt-1 font-display text-2xl font-extrabold text-amber-700">
+              {stats.pending_sessions || 0} buổi
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              {stats.pending_sessions || 0} phiếu chờ duyệt
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950 p-4 text-white">
-            <p className="text-xs font-bold uppercase tracking-wide text-indigo-200">
-              Tạm tính học phí
-            </p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-white">
-              {formatCurrencyVND(stats.estimated_tuition || 0)}
-            </p>
-            <p className="mt-0.5 text-xs text-slate-300">
-              = {billableSessionsCount} buổi tính phí × {formatCurrencyVND(classData.rate_per_session)}
-              {trialSessionsCount > 0 ? ` (${trialSessionsCount} buổi thử 0đ)` : ''}
+              Tham khảo: {formatCurrencyVND(classData.rate_per_session)}/buổi
             </p>
           </div>
         </div>
@@ -1174,12 +1446,12 @@ export default function ClassWorkspacePage() {
         {[
           {
             key: 'learning_path',
-            label: `Lộ trình học tập (${milestones.length} tuần)`,
+            label: `Tiến độ học tập (${milestones.length})`,
             icon: Sparkles,
           },
           {
             key: 'attendance',
-            label: `Điểm danh & Học phí (${logs.length} buổi)`,
+            label: `Điểm danh & Số buổi thực học (${logs.length} buổi)`,
             icon: BookOpenCheck,
           },
           {
@@ -1207,10 +1479,10 @@ export default function ClassWorkspacePage() {
         })}
       </div>
 
-      {/* TAB 1: VERTICAL VISUAL TIMELINE FOR AI LEARNING PATH */}
+      {/* TAB 1: VERTICAL VISUAL TIMELINE FOR LEARNING PROGRESS & NEXT-SESSION AI PLANNER */}
       {activeTab === 'learning_path' && (
         <div className="mt-6 space-y-6">
-          {/* Progress Overview & Regenerate AI Header */}
+          {/* Progress Overview & Next-Session AI Planner Controls */}
           <div className="card p-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div className="max-w-3xl">
@@ -1219,49 +1491,191 @@ export default function ClassWorkspacePage() {
                     <Sparkles className="h-5 w-5" />
                   </div>
                   <h2 className="font-display text-lg font-extrabold text-slate-900">
-                    Lộ trình học tập cá nhân hóa
+                    Kế hoạch &amp; Tiến độ từng buổi học
                   </h2>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {classData.learning_path?.summary ||
-                    'Lớp học chưa có lộ trình. Bấm nút bên phải để thiết kế lộ trình cá nhân 4–8 tuần.'}
+                    'Gia sư có thể nhờ AI gợi ý nội dung trọng tâm trước từng buổi học dựa trên các buổi đã điểm danh gần nhất, hoặc tự soạn kế hoạch để Phụ huynh / Học sinh theo dõi trước buổi dạy.'}
                 </p>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                <select
-                  value={aiWeeks}
-                  onChange={(e) => setAiWeeks(Number(e.target.value))}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700"
-                >
-                  {[4, 5, 6, 7, 8].map((w) => (
-                    <option key={w} value={w}>
-                      {w} tuần
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  disabled={aiGenerating}
-                  onClick={handleGenerateAiPath}
-                  className="btn-primary text-xs"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  {aiGenerating
-                    ? 'Đang thiết kế...'
-                    : classData.learning_path
-                      ? 'Tạo lại lộ trình'
-                      : 'Tạo lộ trình cá nhân'}
-                </button>
-              </div>
+              {isTutor && classData.status !== 'CANCELLED' && (
+                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={suggestingPlan}
+                    onClick={handleSuggestNextSessionPlan}
+                    className="btn-primary text-xs shadow-sm"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>
+                      {suggestingPlan
+                        ? 'AI đang gợi ý buổi tiếp theo...'
+                        : 'Gợi ý kế hoạch buổi học tiếp theo (AI)'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleOpenManualSessionPlan}
+                    className="btn-secondary text-xs"
+                  >
+                    <PlusCircle className="h-4 w-4 text-indigo-600" />
+                    <span>+ Tự thêm kế hoạch buổi học</span>
+                  </button>
+                </div>
+              )}
             </div>
+
+            {/* Editable Next-Session Plan Form (AI-suggested or Manual) */}
+            {isTutor && sessionPlanOpen && (
+              <form
+                onSubmit={handleSaveNextSessionPlan}
+                className="mt-5 space-y-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                      <Sparkles className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-extrabold text-indigo-950">
+                        {sessionPlanForm.generated_by_ai
+                          ? 'Kế hoạch buổi học tiếp theo do AI gợi ý (Có thể chỉnh sửa)'
+                          : 'Tự soạn kế hoạch buổi học sắp tới'}
+                      </h3>
+                      <p className="text-[11px] text-slate-600">
+                        Sau khi lưu, Phụ huynh / Học sinh có thể xem trước chủ đề, kiến thức trọng
+                        tâm và bài tập rèn luyện ngay trong tab Tiến độ học tập.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSessionPlanOpen(false)}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-white hover:text-slate-700"
+                    aria-label="Đóng khung soạn kế hoạch"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                  <div className="sm:col-span-3">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                      Buổi / Mục số *
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      value={sessionPlanForm.session_number}
+                      onChange={(e) =>
+                        setSessionPlanForm((f) => ({
+                          ...f,
+                          session_number: Number(e.target.value) || 1,
+                        }))
+                      }
+                      className="input-field bg-white"
+                      required
+                    />
+                  </div>
+                  <div className="sm:col-span-9">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                      Chủ đề buổi học *
+                    </label>
+                    <input
+                      type="text"
+                      value={sessionPlanForm.session_title}
+                      onChange={(e) =>
+                        setSessionPlanForm((f) => ({ ...f, session_title: e.target.value }))
+                      }
+                      placeholder="VD: Ôn tập Cực trị hàm số & Luyện bài tập vận dụng chứa tham số m"
+                      className="input-field bg-white"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                      Kiến thức trọng tâm cần dạy / ôn lại *
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={sessionPlanForm.key_concepts}
+                      onChange={(e) =>
+                        setSessionPlanForm((f) => ({ ...f, key_concepts: e.target.value }))
+                      }
+                      placeholder="- Hệ thống lại các công thức cốt lõi...&#10;- Tháo gỡ lỗi sai của buổi học trước..."
+                      className="input-field bg-white text-xs leading-relaxed"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                      Bài tập rèn luyện *
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={sessionPlanForm.practice_exercises}
+                      onChange={(e) =>
+                        setSessionPlanForm((f) => ({ ...f, practice_exercises: e.target.value }))
+                      }
+                      placeholder="- 10 câu trắc nghiệm củng cố tại lớp...&#10;- 03 bài tập tự luyện về nhà..."
+                      className="input-field bg-white text-xs leading-relaxed"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                    Lời dặn chuẩn bị trước buổi học cho Học sinh (tùy chọn)
+                  </label>
+                  <input
+                    type="text"
+                    value={sessionPlanForm.tutor_note}
+                    onChange={(e) =>
+                      setSessionPlanForm((f) => ({ ...f, tutor_note: e.target.value }))
+                    }
+                    placeholder="VD: Em chuẩn bị sẵn máy tính cầm tay và xem trước phiếu bài tập câu 1–5 nhé!"
+                    className="input-field bg-white text-xs"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSessionPlanOpen(false)}
+                    className="btn-secondary text-xs"
+                  >
+                    Hủy bỏ
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingSessionPlan}
+                    className="btn-primary text-xs"
+                  >
+                    <Save className="h-4 w-4" />
+                    <span>
+                      {savingSessionPlan
+                        ? 'Đang lưu kế hoạch...'
+                        : 'Lưu kế hoạch để Phụ huynh / Học sinh xem trước'}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            )}
 
             {/* Overall Progress Bar */}
             <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                 <span className="text-slate-700">
-                  Tiến độ hoàn thành toàn lộ trình ({stats.completed_milestones || 0}/
-                  {stats.total_milestones || 0} chuyên đề)
+                  Số buổi đã hoàn thành theo kế hoạch:{' '}
+                  <span className="text-indigo-700">
+                    {stats.completed_milestones || 0} / {stats.total_milestones || 0} buổi đã lập
+                  </span>
                 </span>
                 <span className="text-sm font-extrabold text-emerald-600">
                   {stats.progress_percent || 0}%
@@ -1278,8 +1692,14 @@ export default function ClassWorkspacePage() {
 
           {/* Vertical Timeline */}
           {milestones.length === 0 ? (
-            <div className="card p-10 text-center text-sm text-slate-500">
-              Chưa có chuyên đề tuần học nào. Hãy bấm nút "Tạo lộ trình cá nhân" ở trên!
+            <div className="card p-10 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <p className="mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-slate-600">
+                Chưa có kế hoạch buổi học nào. Gia sư hãy bấm &apos;Gợi ý kế hoạch buổi học tiếp
+                theo (AI)&apos; để chuẩn bị nội dung cho buổi dạy sắp tới.
+              </p>
             </div>
           ) : (
             <div className="relative pl-12 sm:pl-14">
@@ -1315,11 +1735,11 @@ export default function ClassWorkspacePage() {
                         ) : isActive ? (
                           <Play className="h-4 w-4 fill-white" />
                         ) : (
-                          <span className="text-xs font-extrabold">T{m.week_number}</span>
+                          <span className="text-xs font-extrabold">B{m.week_number}</span>
                         )}
                       </div>
 
-                      {/* Milestone Content Card */}
+                      {/* Milestone / Session Plan Card */}
                       <div
                         className={`card p-6 ${
                           isActive
@@ -1333,22 +1753,34 @@ export default function ClassWorkspacePage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2.5">
                               <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
-                                Tuần {m.week_number}
+                                Buổi {m.week_number}
                               </span>
                               <StatusBadge status={m.status} />
                             </div>
                             <h3 className="mt-2 font-display text-base font-bold text-slate-900">
                               {m.topic_title}
                             </h3>
-                            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">
                               {m.objectives}
                             </p>
                           </div>
+
+                          {isTutor && !isDone && (
+                            <button
+                              type="button"
+                              disabled={savingMilestoneId === m.id}
+                              onClick={() => handleQuickCompleteMilestone(m)}
+                              className="btn-success shrink-0 px-3 py-1.5 text-xs"
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>Hoàn thành</span>
+                            </button>
+                          )}
                         </div>
 
                         {m.tutor_note && !isTutor && (
                           <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs leading-relaxed text-indigo-950">
-                            <strong className="text-indigo-700">Nhận xét của gia sư:</strong>{' '}
+                            <strong className="text-indigo-700">Ghi chú của gia sư:</strong>{' '}
                             {m.tutor_note}
                           </div>
                         )}
@@ -1357,7 +1789,7 @@ export default function ClassWorkspacePage() {
                           <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-12">
                             <div className="sm:col-span-3">
                               <label className="mb-1 block text-[11px] font-semibold text-slate-500">
-                                Trạng thái tuần
+                                Trạng thái buổi học
                               </label>
                               <select
                                 value={edit.status}
@@ -1376,7 +1808,7 @@ export default function ClassWorkspacePage() {
                             </div>
                             <div className="sm:col-span-7">
                               <label className="mb-1 block text-[11px] font-semibold text-slate-500">
-                                Nhận xét tiến bộ gửi Học sinh
+                                Ghi chú gửi Phụ huynh / Học sinh
                               </label>
                               <input
                                 type="text"
@@ -1387,7 +1819,7 @@ export default function ClassWorkspacePage() {
                                     [m.id]: { ...edit, tutor_note: e.target.value },
                                   }))
                                 }
-                                placeholder="Ghi nhận mức độ tiếp thu và bài tập tuần này..."
+                                placeholder="Ghi nhận mức độ tiếp thu và dặn dò bài tập..."
                                 className="input-field py-2 text-xs"
                               />
                             </div>
@@ -1660,12 +2092,12 @@ export default function ClassWorkspacePage() {
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                       <div>
                         <strong className="text-emerald-800">
-                          Buổi học thử • Miễn phí 0đ (Tự động áp dụng)
+                          Buổi học thử (Tự động gắn nhãn Học thử)
                         </strong>
                         <p className="mt-0.5 text-[11px] leading-relaxed text-emerald-700">
                           Vì lớp đang ở giai đoạn <strong>Học thử</strong>, phiếu điểm danh này sẽ
-                          được lưu lịch sử để Học sinh xác nhận nhưng <strong>không cộng vào học phí</strong>.
-                          Các buổi sau khi bấm "Chốt mở lớp chính thức" sẽ tính phí bình thường.
+                          được ghi nhận riêng để Phụ huynh / Học sinh xác nhận trước khi chốt mở lớp
+                          chính thức.
                         </p>
                       </div>
                     </div>
@@ -1673,7 +2105,7 @@ export default function ClassWorkspacePage() {
                 ) : (
                   <p className="text-[11px] font-medium text-slate-500">
                     • Lớp đang ở trạng thái <strong>Đang học chính thức</strong>: Phiếu điểm danh
-                    này sẽ được tính vào bảng kê học phí sau khi Học sinh xác nhận.
+                    sẽ được cộng vào tổng số buổi thực học sau khi Phụ huynh / Học sinh xác nhận.
                   </p>
                 )}
 
@@ -1796,43 +2228,43 @@ export default function ClassWorkspacePage() {
             </div>
           </div>
 
-          {/* Monthly Tuition Statement */}
+          {/* Thống kê Điểm danh & Số buổi thực học (Không tính tổng tiền) */}
           <div className="lg:col-span-4">
             <div className="card sticky top-24 p-6">
               <div className="flex items-center gap-2.5 text-base font-bold text-slate-900">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                  <Wallet className="h-5 w-5" />
+                  <CalendarCheck2 className="h-5 w-5" />
                 </div>
-                <span>Bảng kê tạm tính học phí</span>
+                <span>Thống kê Điểm danh &amp; Số buổi thực học</span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                Tự động tính trên các buổi học chính thức đã được Học sinh xác nhận (không cộng
-                buổi học thử miễn phí).
+                Theo dõi minh bạch số buổi dạy thực tế của lớp học dựa trên xác nhận hai chiều giữa
+                Gia sư và Phụ huynh / Học sinh.
               </p>
 
               <div className="mt-5 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50 p-4 text-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-600">Đơn giá mỗi buổi:</span>
-                  <span className="font-bold text-slate-900">
-                    {formatCurrencyVND(classData.rate_per_session)}
-                  </span>
+                  <span className="text-slate-600">Tổng số buổi đã ghi nhận:</span>
+                  <span className="font-bold text-slate-900">{logs.length} buổi</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-600">Số buổi tính phí đã xác nhận:</span>
-                  <span className="font-bold text-emerald-700">
-                    {billableSessionsCount} buổi
+                  <span className="text-slate-600">
+                    Số buổi đã được Phụ huynh / Học sinh xác nhận:
+                  </span>
+                  <span className="shrink-0 font-extrabold text-emerald-700">
+                    {stats.confirmed_sessions || 0} buổi
                   </span>
                 </div>
                 {trialSessionsCount > 0 && (
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-600">Buổi học thử (Miễn phí):</span>
+                    <span className="text-slate-600">Trong đó buổi học thử:</span>
                     <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
-                      {trialSessionsCount} buổi • 0đ
+                      {trialSessionsCount} buổi
                     </span>
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-600">Chờ xác nhận:</span>
+                  <span className="text-slate-600">Số buổi chờ xác nhận:</span>
                   <span className="font-bold text-amber-600">
                     {stats.pending_sessions || 0} buổi
                   </span>
@@ -1843,14 +2275,17 @@ export default function ClassWorkspacePage() {
                     {stats.total_confirmed_hours || 0} giờ
                   </span>
                 </div>
-                <div className="border-t border-slate-200 pt-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-900">Tổng tạm tính:</span>
-                    <span className="font-display text-xl font-extrabold text-indigo-700">
-                      {formatCurrencyVND(stats.estimated_tuition || 0)}
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs">
+                  <span className="text-slate-500">Học phí tham khảo / buổi:</span>
+                  <span className="font-bold text-indigo-700">
+                    {formatCurrencyVND(classData.rate_per_session)}
+                  </span>
                 </div>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-xs leading-relaxed text-indigo-950">
+                <strong>Lưu ý đối soát:</strong> Hai bên tự đối soát và thanh toán trực tiếp dựa
+                trên số buổi đã xác nhận.
               </div>
             </div>
           </div>
@@ -2568,6 +3003,103 @@ export default function ClassWorkspacePage() {
                 >
                   <CalendarCheck2 className="h-4 w-4" />
                   {submittingAbsence ? 'Đang gửi đề xuất...' : 'Gửi yêu cầu báo vắng & học bù'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Đề xuất Điều chỉnh mức học phí tham khảo dành cho Gia sư */}
+      {rateModalOpen && (
+        <div
+          onClick={() => setRateModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="text-base font-bold text-slate-900">
+                  Điều chỉnh mức học phí tham khảo
+                </h3>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Gửi đề xuất để Phụ huynh / Học sinh xác nhận công khai trong lớp
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRateModalOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmitRateProposal} className="mt-4 space-y-4">
+              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+                <span className="font-medium text-slate-600">Mức học phí tham khảo hiện tại:</span>
+                <strong className="text-sm font-extrabold text-slate-900">
+                  {formatCurrencyVND(classData.rate_per_session)}/buổi
+                </strong>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Mức học phí tham khảo mới (VNĐ/buổi) *
+                </label>
+                <div className="relative">
+                  <Wallet className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="number"
+                    min={50000}
+                    max={5000000}
+                    step={5000}
+                    value={rateForm.proposed_rate}
+                    onChange={(e) =>
+                      setRateForm((prev) => ({ ...prev, proposed_rate: e.target.value }))
+                    }
+                    className="input-field pl-9 font-semibold"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Ghi chú lý do điều chỉnh *
+                </label>
+                <textarea
+                  rows={3}
+                  value={rateForm.reason}
+                  onChange={(e) => setRateForm((prev) => ({ ...prev, reason: e.target.value }))}
+                  placeholder="VD: Tăng thời lượng luyện đề thi THPT từ 1,5 giờ lên 2 giờ/buổi theo thỏa thuận với gia đình..."
+                  className="input-field"
+                  required
+                />
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
+                  Hệ thống sẽ gửi thông báo cho Phụ huynh / Học sinh. Sau khi được xác nhận, mức
+                  học phí mới sẽ được cập nhật và lưu một dòng xác nhận trong khung chat lớp.
+                </p>
+              </div>
+
+              <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-3">
+                <button
+                  type="button"
+                  onClick={() => setRateModalOpen(false)}
+                  className="btn-secondary py-2 text-xs"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  disabled={submittingRateProposal}
+                  className="btn-primary py-2 text-xs"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>{submittingRateProposal ? 'Đang gửi đề xuất...' : 'Gửi đề xuất điều chỉnh'}</span>
                 </button>
               </div>
             </form>

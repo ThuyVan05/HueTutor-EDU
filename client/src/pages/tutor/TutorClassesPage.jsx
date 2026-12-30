@@ -184,11 +184,11 @@ export default function TutorClassesPage() {
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[11px] text-slate-400">Tạm tính</span>
+                      <span className="text-[11px] text-slate-400">Tham khảo</span>
                       <p className="mt-0.5 flex items-center gap-1 truncate font-bold text-slate-900">
                         <Wallet className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                         <span className="truncate">
-                          {formatCurrencyVND(cls.summary_stats?.estimated_tuition || 0)}
+                          {formatCurrencyVND(cls.rate_per_session)}/b
                         </span>
                       </p>
                     </div>

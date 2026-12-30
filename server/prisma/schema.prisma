@@ -174,18 +174,19 @@ model TutoringRequest {
 }
 
 model Class {
-  id               Int         @id @default(autoincrement())
-  request_id       Int?
-  tutor_id         Int
-  student_id       Int
-  subject          String
-  grade_level      String
-  rate_per_session  Int
-  status            ClassStatus @default(TRIAL)
-  trial_date        DateTime?
-  trial_confirmed   Boolean     @default(false)
-  agreed_schedules  Json?
-  created_at        DateTime    @default(now())
+  id                    Int         @id @default(autoincrement())
+  request_id            Int?
+  tutor_id              Int
+  student_id            Int
+  subject               String
+  grade_level           String
+  rate_per_session      Int
+  pending_rate_proposal Json?
+  status                ClassStatus @default(TRIAL)
+  trial_date            DateTime?
+  trial_confirmed       Boolean     @default(false)
+  agreed_schedules      Json?
+  created_at            DateTime    @default(now())
 
   request         TutoringRequest? @relation(fields: [request_id], references: [id], onDelete: SetNull)
   tutor           TutorProfile     @relation(fields: [tutor_id], references: [id], onDelete: Cascade)
@@ -296,12 +297,13 @@ model ScheduleChange {
 }
 
 model RequestApplication {
-  id         Int               @id @default(autoincrement())
-  request_id Int
-  tutor_id   Int
-  message    String?           @db.Text
-  status     ApplicationStatus @default(PENDING)
-  created_at DateTime          @default(now())
+  id            Int               @id @default(autoincrement())
+  request_id    Int
+  tutor_id      Int
+  proposed_rate Int?
+  message       String?           @db.Text
+  status        ApplicationStatus @default(PENDING)
+  created_at    DateTime          @default(now())
 
   request TutoringRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
   tutor   TutorProfile    @relation(fields: [tutor_id], references: [id], onDelete: Cascade)

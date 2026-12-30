@@ -38,7 +38,7 @@ export default function StudentClassesPage() {
             Không gian Lớp học của tôi
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Theo dõi lộ trình học tập từng tuần, xác nhận điểm danh, xem bảng kê học phí và đánh
+            Theo dõi kế hoạch từng buổi học, xác nhận điểm danh, thống kê số buổi thực học và đánh
             giá gia sư.
           </p>
         </div>
@@ -145,11 +145,11 @@ export default function StudentClassesPage() {
                     </p>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] text-slate-400">Tạm tính</p>
+                    <p className="text-[11px] text-slate-400">Tham khảo</p>
                     <p className="mt-0.5 flex items-center gap-1 truncate font-bold text-slate-900">
                       <Wallet className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                       <span className="truncate">
-                        {formatCurrencyVND(cls.summary_stats?.estimated_tuition || 0)}
+                        {formatCurrencyVND(cls.rate_per_session)}/b
                       </span>
                     </p>
                   </div>

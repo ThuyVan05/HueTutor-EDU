@@ -89,7 +89,7 @@ async function register(req, res, next) {
                 create: {
                   ward: ward || 'Thuận Hóa',
                   address: address || '',
-                  student_grade: student_grade || 'Lớp 9',
+                  student_grade: student_grade || 'Lớp 10',
                 },
               },
             }

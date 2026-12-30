@@ -36,7 +36,12 @@ export default function TutorRequestsPage() {
   const [verificationStatus, setVerificationStatus] = useState(null);
   const [profileLoaded, setProfileLoaded] = useState(false);
   const [applyingId, setApplyingId] = useState(null);
-  const [applyModal, setApplyModal] = useState({ open: false, request: null, message: '' });
+  const [applyModal, setApplyModal] = useState({
+    open: false,
+    request: null,
+    proposed_rate: '',
+    message: '',
+  });
   const [filters, setFilters] = useState({ subject: '', grade_level: '', ward: '' });
 
   useEffect(() => {
@@ -84,7 +89,12 @@ export default function TutorRequestsPage() {
       );
       return;
     }
-    setApplyModal({ open: true, request: reqItem, message: '' });
+    setApplyModal({
+      open: true,
+      request: reqItem,
+      proposed_rate: String(reqItem.offered_rate || 150000),
+      message: '',
+    });
   };
 
   const handleSubmitApplication = async (e) => {
@@ -92,13 +102,20 @@ export default function TutorRequestsPage() {
     const reqItem = applyModal.request;
     if (!reqItem?.id) return;
 
+    const numericProposedRate = Math.round(Number(applyModal.proposed_rate));
+    if (!Number.isFinite(numericProposedRate) || numericProposedRate < 50000 || numericProposedRate > 5000000) {
+      toast.error('Vui lòng nhập mức học phí đề xuất hợp lệ (từ 50.000đ đến 5.000.000đ/buổi).');
+      return;
+    }
+
     setApplyingId(reqItem.id);
     try {
       const res = await axiosClient.post(`/requests/${Number(reqItem.id)}/apply`, {
+        proposed_rate: numericProposedRate,
         message: applyModal.message.trim(),
       });
       toast.success(
-        res.data?.message || 'Đã gửi đơn ứng tuyển thành công! Đang chờ Học sinh duyệt.'
+        res.data?.message || 'Đã gửi đơn ứng tuyển thành công! Đang chờ Phụ huynh / Học sinh duyệt.'
       );
       const createdApp = res.data?.data;
       setRequests((prev) =>
@@ -107,13 +124,17 @@ export default function TutorRequestsPage() {
             ? {
               ...r,
               already_applied: true,
-              my_application: createdApp || { status: 'PENDING', message: applyModal.message.trim() },
+              my_application: createdApp || {
+                status: 'PENDING',
+                proposed_rate: numericProposedRate,
+                message: applyModal.message.trim(),
+              },
               applications_count: (r.applications_count || 0) + 1,
             }
             : r
         )
       );
-      setApplyModal({ open: false, request: null, message: '' });
+      setApplyModal({ open: false, request: null, proposed_rate: '', message: '' });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Không thể gửi đơn ứng tuyển.');
       fetchRequests();
@@ -186,10 +207,10 @@ export default function TutorRequestsPage() {
           onChange={(e) => setFilters((f) => ({ ...f, grade_level: e.target.value }))}
           className="input-field w-auto min-w-[140px] py-2 text-xs"
         >
-          <option value="">Tất cả cấp học</option>
+          <option value="">Tất cả khối lớp</option>
           {GRADE_LEVELS.map((g) => (
             <option key={g} value={g}>
-              Cấp {g}
+              {g}
             </option>
           ))}
         </select>
@@ -357,22 +378,30 @@ export default function TutorRequestsPage() {
 
                   if (hasApplied) {
                     const isRejected = appStatus === 'REJECTED';
+                    const myProposed = item.my_application?.proposed_rate;
                     return (
-                      <button
-                        type="button"
-                        disabled
-                        className={`inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold ${isRejected
-                            ? 'border-rose-200 bg-rose-50 text-rose-600'
-                            : 'border-amber-200 bg-amber-50 text-amber-800'
-                          }`}
-                      >
-                        <Clock className="h-4 w-4 shrink-0" />
-                        <span>
-                          {isRejected
-                            ? 'Đơn ứng tuyển chưa được chọn'
-                            : 'Đã ứng tuyển • Chờ Học sinh duyệt'}
-                        </span>
-                      </button>
+                      <div className="space-y-1.5">
+                        {myProposed && Number(myProposed) !== Number(item.offered_rate) && (
+                          <p className="text-center text-[11px] font-semibold text-indigo-700">
+                            Bạn đã đề xuất: {formatCurrencyVND(myProposed)}/buổi
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          disabled
+                          className={`inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold ${isRejected
+                              ? 'border-rose-200 bg-rose-50 text-rose-600'
+                              : 'border-amber-200 bg-amber-50 text-amber-800'
+                            }`}
+                        >
+                          <Clock className="h-4 w-4 shrink-0" />
+                          <span>
+                            {isRejected
+                              ? 'Đơn ứng tuyển chưa được chọn'
+                              : 'Đã ứng tuyển • Chờ Học sinh duyệt'}
+                          </span>
+                        </button>
+                      </div>
                     );
                   }
 
@@ -396,10 +425,12 @@ export default function TutorRequestsPage() {
         </div>
       )}
 
-      {/* Modal Gửi đơn ứng tuyển kèm lời nhắn ngắn cho Học sinh */}
+      {/* Modal Gửi đơn ứng tuyển kèm đề xuất mức học phí và lời nhắn ngắn cho Học sinh */}
       {applyModal.open && applyModal.request && (
         <div
-          onClick={() => setApplyModal({ open: false, request: null, message: '' })}
+          onClick={() =>
+            setApplyModal({ open: false, request: null, proposed_rate: '', message: '' })
+          }
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
         >
           <div
@@ -417,7 +448,9 @@ export default function TutorRequestsPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setApplyModal({ open: false, request: null, message: '' })}
+                onClick={() =>
+                  setApplyModal({ open: false, request: null, proposed_rate: '', message: '' })
+                }
                 className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
               >
                 <X className="h-5 w-5" />
@@ -429,17 +462,68 @@ export default function TutorRequestsPage() {
                 <span className="rounded-lg bg-indigo-50 px-2.5 py-1 font-bold text-indigo-700">
                   {applyModal.request.subject} ({applyModal.request.grade_level})
                 </span>
-                <span className="rounded-lg bg-white px-2.5 py-1 font-medium text-slate-700 border border-slate-200">
+                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700">
                   Phường {applyModal.request.ward}
                 </span>
                 <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700">
-                  {formatCurrencyVND(applyModal.request.offered_rate)}/buổi
+                  Tin đăng: {formatCurrencyVND(applyModal.request.offered_rate)}/buổi
                 </span>
               </div>
 
               <div>
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                  <label className="text-xs font-semibold text-slate-700">
+                    Mức học phí đề xuất (VNĐ/buổi) *
+                  </label>
+                  {(() => {
+                    const entered = Number(applyModal.proposed_rate) || 0;
+                    const offered = Number(applyModal.request.offered_rate) || 0;
+                    const diff = entered - offered;
+                    if (!entered) return null;
+                    if (diff === 0) {
+                      return (
+                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                          Bằng mức tin đăng
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                          diff > 0
+                            ? 'bg-amber-50 text-amber-800'
+                            : 'bg-indigo-50 text-indigo-700'
+                        }`}
+                      >
+                        Thương lượng {diff > 0 ? `+${formatCurrencyVND(diff)}` : `-${formatCurrencyVND(Math.abs(diff))}`}
+                      </span>
+                    );
+                  })()}
+                </div>
+                <div className="relative">
+                  <Wallet className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="number"
+                    min={50000}
+                    max={5000000}
+                    step={5000}
+                    value={applyModal.proposed_rate}
+                    onChange={(e) =>
+                      setApplyModal((prev) => ({ ...prev, proposed_rate: e.target.value }))
+                    }
+                    className="input-field pl-9 font-semibold"
+                    required
+                  />
+                </div>
+                <p className="mt-1.5 text-[11px] text-slate-400">
+                  Tự động điền theo mức tin đăng của Phụ huynh / Học sinh. Bạn có thể giữ nguyên
+                  hoặc điều chỉnh để thương lượng mức học phí tham khảo/buổi.
+                </p>
+              </div>
+
+              <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Lời nhắn giới thiệu gửi Học sinh (không bắt buộc)
+                  Lời nhắn giới thiệu gửi Phụ huynh / Học sinh (không bắt buộc)
                 </label>
                 <textarea
                   rows={3}
@@ -451,15 +535,17 @@ export default function TutorRequestsPage() {
                   className="input-field"
                 />
                 <p className="mt-1.5 text-[11px] text-slate-400">
-                  Đơn ứng tuyển sẽ ở trạng thái Chờ Học sinh duyệt. Khi Học sinh bấm Duyệt, lớp Học
-                  thử sẽ được khởi tạo và gửi thông báo ngay cho bạn.
+                  Đơn ứng tuyển sẽ ở trạng thái Chờ Phụ huynh / Học sinh duyệt. Khi được duyệt, mức
+                  học phí bạn đề xuất sẽ được lưu làm mức học phí tham khảo thỏa thuận của lớp.
                 </p>
               </div>
 
               <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
                 <button
                   type="button"
-                  onClick={() => setApplyModal({ open: false, request: null, message: '' })}
+                  onClick={() =>
+                    setApplyModal({ open: false, request: null, proposed_rate: '', message: '' })
+                  }
                   className="btn-secondary py-2 text-xs"
                 >
                   Hủy

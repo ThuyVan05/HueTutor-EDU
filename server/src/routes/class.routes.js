@@ -6,7 +6,12 @@ const {
   updateClassStatus,
   confirmTrialByTutor,
   activateOfficialClass,
+  proposeRateAdjustment,
+  respondRateAdjustment,
+  cancelRateProposal,
   generateClassLearningPath,
+  suggestNextSessionPlan,
+  createClassMilestone,
   updateMilestone,
 } = require('../controllers/class.controller');
 const { createAttendanceLog } = require('../controllers/attendance.controller');
@@ -33,7 +38,22 @@ router.patch('/:id/status', authenticate, updateClassStatus);
 router.patch('/:id/confirm-trial', authenticate, authorize('TUTOR'), confirmTrialByTutor);
 router.patch('/:id/activate', authenticate, authorize('STUDENT'), activateOfficialClass);
 router.patch('/:id/confirm-official', authenticate, authorize('STUDENT'), activateOfficialClass);
+router.post('/:id/rate-proposal', authenticate, authorize('TUTOR'), proposeRateAdjustment);
+router.patch(
+  '/:id/rate-proposal/respond',
+  authenticate,
+  authorize('STUDENT'),
+  respondRateAdjustment
+);
+router.delete('/:id/rate-proposal', authenticate, authorize('TUTOR'), cancelRateProposal);
 router.post('/:id/learning-path/generate', authenticate, generateClassLearningPath);
+router.post(
+  '/:id/next-session-plan/suggest',
+  authenticate,
+  authorize('TUTOR', 'ADMIN'),
+  suggestNextSessionPlan
+);
+router.post('/:id/milestones', authenticate, authorize('TUTOR', 'ADMIN'), createClassMilestone);
 router.patch('/:id/milestones/:milestoneId', authenticate, authorize('TUTOR', 'ADMIN'), updateMilestone);
 
 router.post('/:classId/attendance', authenticate, authorize('TUTOR', 'ADMIN'), createAttendanceLog);

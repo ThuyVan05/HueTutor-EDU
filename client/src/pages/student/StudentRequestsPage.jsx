@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   PlusCircle,
   BookOpen,
   MapPin,
@@ -38,7 +37,7 @@ const initialForm = {
   title: '',
   subject: 'Toán',
   custom_other_subject: '',
-  grade_level: 'THPT',
+  grade_level: 'Lớp 10',
   ward: 'Thuận Hóa',
   offered_rate: 160000,
   current_level: '',
@@ -48,7 +47,6 @@ const initialForm = {
     { day_of_week: 4, shift: 'EVENING_1' },
     { day_of_week: 6, shift: 'EVENING_1' },
   ],
-  weeks: 6,
 };
 
 export default function StudentRequestsPage() {
@@ -58,16 +56,12 @@ export default function StudentRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
-
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiPreview, setAiPreview] = useState(null);
-  const [generatingReqId, setGeneratingReqId] = useState(null);
   const [respondingAppId, setRespondingAppId] = useState(null);
 
   useEffect(() => {
     if (!authLoading && user?.role === 'STUDENT' && user?.isProfileComplete === false) {
       toast.error(
-        'Vui lòng hoàn tất thông tin hồ sơ học sinh trước khi tạo yêu cầu tìm gia sư.'
+        'Vui lòng hoàn tất thông tin hồ sơ Học sinh / Phụ huynh trước khi tạo yêu cầu tìm gia sư.'
       );
       navigate('/student/profile', { replace: true });
     }
@@ -96,19 +90,8 @@ export default function StudentRequestsPage() {
     return form.subject;
   };
 
-  const hasFormPreviewPath = Boolean(
-    aiPreview &&
-      !aiPreview.requestTitle &&
-      Array.isArray(aiPreview.milestones) &&
-      aiPreview.milestones.length > 0
-  );
-
   const handleCreateRequest = async (e) => {
     e.preventDefault();
-    if (!hasFormPreviewPath) {
-      toast.error("Vui lòng bấm 'Tạo lộ trình cá nhân' trước khi đăng yêu cầu tìm gia sư.");
-      return;
-    }
     setSubmitting(true);
     try {
       const payload = {
@@ -118,54 +101,11 @@ export default function StudentRequestsPage() {
       const res = await axiosClient.post('/requests', payload);
       toast.success(res.data.message || 'Đăng yêu cầu tìm gia sư thành công!');
       setForm(initialForm);
-      setAiPreview(null);
       fetchRequests();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Không thể tạo yêu cầu.');
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handlePreviewAiFromForm = async () => {
-    if (!form.current_level.trim() || !form.learning_goal.trim()) {
-      toast.error('Hãy nhập Học lực hiện tại và Mục tiêu điểm số để tạo lộ trình cá nhân.');
-      return;
-    }
-    setAiLoading(true);
-    try {
-      const res = await axiosClient.post('/requests/ai-preview', {
-        subject: resolveSelectedSubject(),
-        grade_level: form.grade_level,
-        current_level: form.current_level,
-        learning_goal: form.learning_goal,
-        weeks: form.weeks,
-      });
-      setAiPreview(res.data.data);
-      toast.success('Đã tạo lộ trình cá nhân thành công!');
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Lỗi tạo lộ trình học tập.');
-    } finally {
-      setAiLoading(false);
-    }
-  };
-
-  const handleGenerateAiForRequest = async (reqItem) => {
-    setGeneratingReqId(reqItem.id);
-    try {
-      const res = await axiosClient.post(`/requests/${reqItem.id}/ai-learning-path`, {
-        weeks: 6,
-      });
-      setAiPreview({
-        ...res.data.data,
-        requestTitle: reqItem.title,
-      });
-      toast.success(res.data.message);
-      fetchRequests();
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Không thể tạo lộ trình học tập.');
-    } finally {
-      setGeneratingReqId(null);
     }
   };
 
@@ -198,290 +138,198 @@ export default function StudentRequestsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-slate-900">
-          Yêu cầu tìm gia sư &amp; Lộ trình học tập
+          Yêu cầu tìm gia sư THPT tại TP. Huế
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Đăng nhu cầu tìm gia sư tại TP. Huế và tạo lộ trình cá nhân 4–8 tuần bám sát học lực,
-          mục tiêu điểm số.
+          Đăng nhu cầu tìm gia sư cho học sinh Lớp 10, 11, 12 để các gia sư sinh viên Đại học Huế
+          đã xác thực ứng tuyển. Sau khi kết nối lớp, Gia sư sẽ dùng AI chuẩn bị kế hoạch nội dung
+          trọng tâm trước từng buổi học.
         </p>
       </div>
 
-      {/* Create Request Form + AI Timeline Preview */}
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <form onSubmit={handleCreateRequest} className="card space-y-5 p-6 lg:col-span-7">
-          <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <PlusCircle className="h-5 w-5 text-indigo-600" />
-            <span>Tạo yêu cầu tìm gia sư mới</span>
+      {/* Single Clean Create Request Card */}
+      <form onSubmit={handleCreateRequest} className="card mt-6 space-y-5 p-6 sm:p-8">
+        <div className="flex items-center gap-2 border-b border-slate-100 pb-4 text-base font-bold text-slate-900">
+          <PlusCircle className="h-5 w-5 text-indigo-600" />
+          <span>Tạo yêu cầu tìm gia sư mới</span>
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+            Tiêu đề yêu cầu *
+          </label>
+          <input
+            type="text"
+            value={form.title}
+            onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+            placeholder="Ví dụ: Tìm gia sư Toán lớp 12 ôn thi Tốt nghiệp THPT tại Thuận Hóa"
+            className="input-field"
+            required
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Môn học (5 nhóm chuẩn) *
+            </label>
+            <select
+              value={form.subject}
+              onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+              className="input-field"
+            >
+              {SUBJECTS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Tiêu đề yêu cầu *
+              Cấp lớp (THPT) *
+            </label>
+            <select
+              value={form.grade_level}
+              onChange={(e) => setForm((f) => ({ ...f, grade_level: e.target.value }))}
+              className="input-field"
+            >
+              {GRADE_LEVELS.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Phường tại Huế *
+            </label>
+            <select
+              value={form.ward}
+              onChange={(e) => setForm((f) => ({ ...f, ward: e.target.value }))}
+              className="input-field"
+            >
+              {HUE_WARDS.map((w) => (
+                <option key={w} value={w}>
+                  Phường {w}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {form.subject === OTHER_SUBJECTS_LABEL && (
+          <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4">
+            <label className="mb-1.5 block text-xs font-semibold text-indigo-900">
+              Tên môn cụ thể trong nhóm Các môn học khác (tùy chọn)
             </label>
             <input
               type="text"
-              value={form.title}
-              onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-              placeholder="Ví dụ: Tìm gia sư Toán lớp 12 luyện thi đại học tại Thuận Hóa"
+              value={form.custom_other_subject}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, custom_other_subject: e.target.value }))
+              }
+              placeholder="VD: Tin học, Lịch sử, Địa lý, Giáo dục công dân..."
+              className="input-field py-2 text-xs"
+            />
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {OTHER_SUBJECT_SUGGESTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setForm((f) => ({ ...f, custom_other_subject: s }))}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                    form.custom_other_subject === s
+                      ? 'border-indigo-600 bg-indigo-600 text-white'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Học phí tham khảo / buổi (VNĐ)
+            </label>
+            <input
+              type="number"
+              step={5000}
+              min={80000}
+              value={form.offered_rate}
+              onChange={(e) => setForm((f) => ({ ...f, offered_rate: Number(e.target.value) }))}
+              className="input-field"
+            />
+            <p className="mt-1 text-[11px] text-slate-400">
+              Phổ biến tại TP. Huế: 100.000đ – 170.000đ / buổi (1,5 giờ).
+            </p>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Học lực hiện tại của học sinh *
+            </label>
+            <textarea
+              rows={3}
+              value={form.current_level}
+              onChange={(e) => setForm((f) => ({ ...f, current_level: e.target.value }))}
+              placeholder="Mô tả điểm trung bình, phần kiến thức mạnh/yếu..."
               className="input-field"
               required
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Nhóm môn học (5 nhóm chuẩn)
-              </label>
-              <select
-                value={form.subject}
-                onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-                className="input-field"
-              >
-                {SUBJECTS.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">Cấp học</label>
-                <select
-                  value={form.grade_level}
-                  onChange={(e) => setForm((f) => ({ ...f, grade_level: e.target.value }))}
-                  className="input-field"
-                >
-                  {GRADE_LEVELS.map((g) => (
-                    <option key={g} value={g}>
-                      {g}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Phường (Huế)
-                </label>
-                <select
-                  value={form.ward}
-                  onChange={(e) => setForm((f) => ({ ...f, ward: e.target.value }))}
-                  className="input-field"
-                >
-                  {HUE_WARDS.map((w) => (
-                    <option key={w} value={w}>
-                      {w}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {form.subject === OTHER_SUBJECTS_LABEL && (
-            <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4">
-              <label className="mb-1.5 block text-xs font-semibold text-indigo-900">
-                Tên môn cụ thể trong nhóm Các môn học khác (tùy chọn)
-              </label>
-              <input
-                type="text"
-                value={form.custom_other_subject}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, custom_other_subject: e.target.value }))
-                }
-                placeholder="VD: Tin học, Lịch sử, Địa lý, Giáo dục công dân..."
-                className="input-field py-2 text-xs"
-              />
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {OTHER_SUBJECT_SUGGESTIONS.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setForm((f) => ({ ...f, custom_other_subject: s }))}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-                      form.custom_other_subject === s
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300'
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Học phí đề xuất / buổi (VNĐ)
-              </label>
-              <input
-                type="number"
-                step={5000}
-                min={80000}
-                value={form.offered_rate}
-                onChange={(e) => setForm((f) => ({ ...f, offered_rate: Number(e.target.value) }))}
-                className="input-field"
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Độ dài lộ trình (tuần)
-              </label>
-              <select
-                value={form.weeks}
-                onChange={(e) => setForm((f) => ({ ...f, weeks: Number(e.target.value) }))}
-                className="input-field"
-              >
-                {[4, 5, 6, 7, 8].map((w) => (
-                  <option key={w} value={w}>
-                    {w} tuần học tập
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Học lực hiện tại của học sinh *
-              </label>
-              <textarea
-                rows={3}
-                value={form.current_level}
-                onChange={(e) => setForm((f) => ({ ...f, current_level: e.target.value }))}
-                placeholder="Mô tả điểm trung bình, phần kiến thức mạnh/yếu..."
-                className="input-field"
-                required
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Mục tiêu điểm số / thi cử *
-              </label>
-              <textarea
-                rows={3}
-                value={form.learning_goal}
-                onChange={(e) => setForm((f) => ({ ...f, learning_goal: e.target.value }))}
-                placeholder="Ví dụ: Đạt 8.5+ thi vào lớp 10 Quốc Học / THPT Quốc gia..."
-                className="input-field"
-                required
-              />
-            </div>
-          </div>
-
           <div>
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <label className="text-xs font-semibold text-slate-700">
-                Khung giờ mong muốn học trong tuần
-              </label>
-              <span className="rounded-lg bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
-                Đã chọn {form.desired_schedules.length} khung giờ
-              </span>
-            </div>
-            <ScheduleMatrix
-              schedules={form.desired_schedules}
-              onChange={(next) => setForm((f) => ({ ...f, desired_schedules: next }))}
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              Mục tiêu học tập *
+            </label>
+            <textarea
+              rows={3}
+              value={form.learning_goal}
+              onChange={(e) => setForm((f) => ({ ...f, learning_goal: e.target.value }))}
+              placeholder="Ví dụ: Đạt 8.5+ kiểm tra học kỳ hoặc kỳ thi Tốt nghiệp THPT Quốc gia..."
+              className="input-field"
+              required
             />
           </div>
-
-          <div className="border-t border-slate-100 pt-5">
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                disabled={aiLoading}
-                onClick={handlePreviewAiFromForm}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60"
-              >
-                <Sparkles className="h-4 w-4" />
-                {aiLoading ? 'Đang tạo lộ trình...' : 'Tạo lộ trình cá nhân'}
-              </button>
-              <button
-                type="submit"
-                disabled={submitting || !hasFormPreviewPath}
-                className={`btn-primary ${
-                  !hasFormPreviewPath ? 'cursor-not-allowed opacity-50' : ''
-                }`}
-              >
-                <PlusCircle className="h-4 w-4" />
-                {submitting ? 'Đang đăng...' : 'Đăng yêu cầu tìm gia sư'}
-              </button>
-            </div>
-            {!hasFormPreviewPath && (
-              <p className="mt-2.5 text-right text-xs font-medium text-amber-700">
-                Vui lòng bấm &apos;Tạo lộ trình cá nhân&apos; trước khi đăng yêu cầu tìm gia sư.
-              </p>
-            )}
-          </div>
-        </form>
-
-        {/* Right: AI Learning Path Vertical Preview */}
-        <div className="card flex flex-col bg-gradient-to-b from-blue-50/50 via-white to-white p-6 lg:col-span-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <span>Lộ trình cá nhân đề xuất</span>
-            </div>
-            {aiPreview?.source && (
-              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
-                {aiPreview.source.startsWith('gemini') ? 'Lộ trình cá nhân hóa' : 'Chuẩn sư phạm'}
-              </span>
-            )}
-          </div>
-
-          {!aiPreview ? (
-            <div className="my-auto py-16 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-400">
-                <Sparkles className="h-7 w-7" />
-              </div>
-              <p className="mt-4 text-sm font-bold text-slate-800">Chưa có lộ trình xem trước</p>
-              <p className="mx-auto mt-1.5 max-w-xs text-xs leading-relaxed text-slate-500">
-                Điền học lực &amp; mục tiêu rồi bấm{' '}
-                <strong>&apos;Tạo lộ trình cá nhân&apos;</strong> để phác thảo kế hoạch học tập
-                4–8 tuần.
-              </p>
-            </div>
-          ) : (
-            <div className="mt-4 space-y-4 overflow-y-auto">
-              {aiPreview.requestTitle && (
-                <div className="text-xs font-bold text-indigo-700">
-                  Yêu cầu: {aiPreview.requestTitle}
-                </div>
-              )}
-              <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 text-xs leading-relaxed text-slate-700">
-                {aiPreview.summary}
-              </div>
-
-              {/* Mini vertical timeline */}
-              <div className="relative space-y-4 pl-6 before:absolute before:bottom-3 before:left-2.5 before:top-3 before:w-0.5 before:bg-indigo-200">
-                {(aiPreview.milestones || []).map((m) => (
-                  <div
-                    key={m.week_number}
-                    className="relative rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-                  >
-                    <span className="absolute -left-[22px] top-4 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white ring-4 ring-white">
-                      {m.week_number}
-                    </span>
-                    <h4 className="text-xs font-bold text-slate-900">
-                      Tuần {m.week_number}: {m.topic_title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{m.objectives}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
-      </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <label className="text-xs font-semibold text-slate-700">
+              Lịch rảnh mong muốn học trong tuần
+            </label>
+            <span className="rounded-lg bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
+              Đã chọn {form.desired_schedules.length} khung giờ
+            </span>
+          </div>
+          <ScheduleMatrix
+            schedules={form.desired_schedules}
+            onChange={(next) => setForm((f) => ({ ...f, desired_schedules: next }))}
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <p className="text-xs text-slate-500">
+            Sau khi duyệt gia sư ứng tuyển, Gia sư sẽ chủ động chuẩn bị kế hoạch từng buổi học
+            (có hỗ trợ AI) ngay trong không gian lớp.
+          </p>
+          <button type="submit" disabled={submitting} className="btn-primary px-6 py-2.5">
+            <PlusCircle className="h-4 w-4" />
+            <span>{submitting ? 'Đang đăng yêu cầu...' : 'Đăng yêu cầu tìm gia sư'}</span>
+          </button>
+        </div>
+      </form>
 
       {/* My Requests List */}
       <div className="mt-10">
@@ -490,13 +338,13 @@ export default function StudentRequestsPage() {
         </h2>
 
         {loading ? (
-          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {[1, 2].map((i) => (
               <div key={i} className="card h-56 animate-pulse p-6" />
             ))}
           </div>
         ) : requests.length === 0 ? (
-          <div className="mt-5 card p-10 text-center text-sm text-slate-500">
+          <div className="card mt-5 p-10 text-center text-sm text-slate-500">
             Bạn chưa đăng yêu cầu tìm gia sư nào.
           </div>
         ) : (
@@ -530,7 +378,7 @@ export default function StudentRequestsPage() {
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700">
                         <Wallet className="h-3.5 w-3.5 shrink-0" />
-                        {formatCurrencyVND(reqItem.offered_rate)}
+                        {formatCurrencyVND(reqItem.offered_rate)}/buổi
                       </span>
                     </div>
 
@@ -560,9 +408,7 @@ export default function StudentRequestsPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-950">
                             <Users className="h-4 w-4 text-indigo-600" />
-                            <span>
-                              Gia sư đang ứng tuyển ({applications.length})
-                            </span>
+                            <span>Gia sư đang ứng tuyển ({applications.length})</span>
                           </span>
                           {pendingApps.length > 0 && reqItem.status === 'OPEN' && (
                             <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
@@ -581,7 +427,8 @@ export default function StudentRequestsPage() {
                             {applications.map((app) => {
                               const tutor = app.tutor || {};
                               const tutorName = tutor.user?.full_name || 'Gia sư ĐH Huế';
-                              const isPendingApp = app.status === 'PENDING' && reqItem.status === 'OPEN';
+                              const isPendingApp =
+                                app.status === 'PENDING' && reqItem.status === 'OPEN';
 
                               return (
                                 <div
@@ -643,6 +490,42 @@ export default function StudentRequestsPage() {
                                         </span>
                                       </p>
 
+                                      {(() => {
+                                        const proposedRate =
+                                          Number(app.proposed_rate) || Number(reqItem.offered_rate) || 0;
+                                        const offeredRate = Number(reqItem.offered_rate) || 0;
+                                        const diff = proposedRate - offeredRate;
+                                        return (
+                                          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                                            <span
+                                              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-bold ${
+                                                diff > 0
+                                                  ? 'border-amber-200 bg-amber-50 text-amber-800'
+                                                  : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                              }`}
+                                            >
+                                              <Wallet className="h-3.5 w-3.5 shrink-0" />
+                                              <span>
+                                                Học phí đề xuất: {formatCurrencyVND(proposedRate)}/buổi
+                                              </span>
+                                            </span>
+                                            {diff === 0 ? (
+                                              <span className="text-[11px] font-medium text-emerald-700">
+                                                (Khớp mức tin đăng)
+                                              </span>
+                                            ) : (
+                                              <span
+                                                className={`text-[11px] font-semibold ${
+                                                  diff > 0 ? 'text-amber-700' : 'text-indigo-700'
+                                                }`}
+                                              >
+                                                ({diff > 0 ? `+${formatCurrencyVND(diff)}` : `-${formatCurrencyVND(Math.abs(diff))}`} so với tin đăng)
+                                              </span>
+                                            )}
+                                          </div>
+                                        );
+                                      })()}
+
                                       {app.message && (
                                         <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-2 text-xs leading-relaxed text-slate-600">
                                           <MessageSquareQuote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
@@ -701,23 +584,13 @@ export default function StudentRequestsPage() {
                     )}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
-                    <button
-                      type="button"
-                      disabled={generatingReqId === reqItem.id}
-                      onClick={() => handleGenerateAiForRequest(reqItem)}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {generatingReqId === reqItem.id ? 'Đang tạo...' : 'Xem lộ trình'}
-                    </button>
-
+                  <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4">
                     {linkedClass ? (
                       <Link
                         to={`/classes/${linkedClass.id}`}
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
                       >
-                        Vào lớp
+                        Vào không gian lớp
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     ) : reqItem.status === 'OPEN' ? (
@@ -727,7 +600,7 @@ export default function StudentRequestsPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                       >
                         <XCircle className="h-3.5 w-3.5" />
-                        Đóng
+                        Đóng yêu cầu
                       </button>
                     ) : (
                       <button
@@ -736,7 +609,7 @@ export default function StudentRequestsPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Mở lại
+                        Mở lại yêu cầu
                       </button>
                     )}
                   </div>

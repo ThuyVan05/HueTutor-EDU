@@ -36,17 +36,9 @@ const OTHER_SUBJECTS_LABEL = 'Các môn học khác';
 
 const SUBJECTS = [...PRIMARY_SUBJECTS, OTHER_SUBJECTS_LABEL];
 
-const GRADE_LEVELS = ['THCS', 'THPT'];
+const GRADE_LEVELS = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
 
-const STUDENT_GRADES = [
-  'Lớp 6',
-  'Lớp 7',
-  'Lớp 8',
-  'Lớp 9',
-  'Lớp 10',
-  'Lớp 11',
-  'Lớp 12',
-];
+const STUDENT_GRADES = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
 
 const SHIFT_TYPES = [
   'MORNING_1',

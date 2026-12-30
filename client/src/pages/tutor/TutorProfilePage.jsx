@@ -721,7 +721,7 @@ export default function TutorProfilePage() {
           {/* Grade Levels */}
           <div>
             <label className="mb-2 block text-xs font-semibold text-slate-700">
-              Cấp học nhận dạy
+              Khối lớp THPT nhận dạy
             </label>
             <div className="flex flex-wrap gap-2">
               {GRADE_LEVELS.map((g) => {
@@ -737,7 +737,7 @@ export default function TutorProfilePage() {
                         : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300'
                     }`}
                   >
-                    Cấp {g}
+                    {g}
                   </button>
                 );
               })}

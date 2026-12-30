@@ -34,7 +34,7 @@ const STATUS_STYLES = {
   // Roles
   ADMIN: { label: 'Quản trị viên', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
   TUTOR: { label: 'Gia sư SV', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-  STUDENT: { label: 'Học sinh', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+  STUDENT: { label: 'Học sinh / Phụ huynh', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
 };
 
 export default function StatusBadge({ status, customLabel }) {

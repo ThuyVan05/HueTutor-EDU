@@ -11,7 +11,7 @@ const QUICK_REPLIES = [
 const WELCOME_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
-  text: 'Xin chào! Mình là Trợ lý AI HueTutor EDU. Mình có thể tư vấn giúp bạn về gia sư sinh viên Đại học Huế, 5 nhóm môn học, học phí tham khảo tại Huế hoặc quy trình học thử & xác thực thẻ sinh viên nhé!',
+  text: 'Xin chào! Mình là Trợ lý AI HueTutor EDU. Mình có thể tư vấn giúp bạn về gia sư sinh viên Đại học Huế cho học sinh THPT (Lớp 10, 11, 12), 5 nhóm môn học, học phí tham khảo tại Huế hoặc quy trình học thử & xác thực thẻ sinh viên nhé!',
 };
 
 function formatMessageText(rawText) {

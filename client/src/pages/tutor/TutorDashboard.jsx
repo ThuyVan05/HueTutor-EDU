@@ -133,16 +133,17 @@ export default function TutorDashboard() {
         <div className="card p-6">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Thu nhập đã duyệt
+              Số buổi đã xác nhận
             </span>
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <Wallet className="h-5 w-5" />
+              <BookOpen className="h-5 w-5" />
             </div>
           </div>
-          <p className="mt-3 font-display text-2xl font-extrabold text-emerald-700">
-            {formatCurrencyVND(stats.estimated_earnings || 0)}
+          <p className="mt-3 font-display text-3xl font-extrabold text-emerald-700">
+            {stats.confirmed_sessions || 0}
+            <span className="ml-1.5 text-sm font-semibold text-slate-400">buổi</span>
           </p>
-          <p className="mt-1 text-xs text-slate-400">{stats.confirmed_sessions || 0} buổi xác nhận</p>
+          <p className="mt-1 text-xs text-slate-400">Đã được Phụ huynh / Học sinh xác nhận</p>
         </div>
 
         <div className="card p-6">

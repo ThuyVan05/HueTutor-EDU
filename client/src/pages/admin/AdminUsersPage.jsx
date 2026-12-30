@@ -131,7 +131,7 @@ export default function AdminUsersPage() {
                       ) : u.student_profile ? (
                         <div className="text-slate-700">
                           Phường <strong>{u.student_profile.ward || 'TP. Huế'}</strong> •{' '}
-                          {u.student_profile.student_grade || 'THCS/THPT'}
+                          {u.student_profile.student_grade || 'THPT'}
                         </div>
                       ) : (
                         <span className="text-slate-400">Quản trị hệ thống</span>
@@ -139,11 +139,10 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="whitespace-nowrap px-5 py-4">
                       <span
-                        className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                          u.is_active
+                        className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${u.is_active
                             ? 'bg-emerald-50 text-emerald-700'
                             : 'bg-rose-50 text-rose-700'
-                        }`}
+                          }`}
                       >
                         {u.is_active ? 'Đang hoạt động' : 'Đã khóa'}
                       </span>
@@ -153,11 +152,10 @@ export default function AdminUsersPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleActive(u)}
-                          className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-                            u.is_active
+                          className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition ${u.is_active
                               ? 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
                               : 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                          }`}
+                            }`}
                         >
                           {u.is_active ? (
                             <>

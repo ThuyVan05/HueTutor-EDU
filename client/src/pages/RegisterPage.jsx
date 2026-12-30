@@ -18,7 +18,7 @@ export default function RegisterPage() {
     password: '',
     ward: 'Thuận Hóa',
     address: '',
-    student_grade: 'Lớp 9',
+    student_grade: 'Lớp 10',
     university: HUE_UNIVERSITIES[0],
     major: '',
   });
@@ -139,9 +139,9 @@ export default function RegisterPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
               <Users className="h-5 w-5" />
             </div>
-            <div className="text-sm font-bold">Tôi là Học sinh tìm gia sư</div>
+            <div className="text-sm font-bold">Tôi là Học sinh / Phụ huynh</div>
             <div className="text-xs text-slate-500">
-              Học sinh THCS – THPT tại Huế &amp; Lộ trình cá nhân
+              Học sinh THPT (Lớp 10, 11, 12) &amp; Phụ huynh tại Huế dùng chung tài khoản
             </div>
           </button>
 
@@ -192,7 +192,8 @@ export default function RegisterPage() {
               </p>
             ) : (
               <p className="mt-1 text-xs text-slate-500">
-                Học sinh có thể sử dụng tài khoản @gmail.com hoặc email .edu.vn đều được chấp nhận.
+                Học sinh / Phụ huynh có thể sử dụng tài khoản @gmail.com hoặc email .edu.vn đều được
+                chấp nhận.
               </p>
             )}
 

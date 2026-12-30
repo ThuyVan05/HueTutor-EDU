@@ -71,8 +71,8 @@ export default function Navbar() {
 
   if (user?.role === 'STUDENT') {
     navItems.push({ to: '/student/dashboard', label: 'Tổng quan', icon: LayoutDashboard });
-    navItems.push({ to: '/student/profile', label: 'Hồ sơ học sinh', icon: UserCheck });
-    navItems.push({ to: '/student/requests', label: 'Yêu cầu & Lộ trình', icon: ClipboardList });
+    navItems.push({ to: '/student/profile', label: 'Hồ sơ Học sinh / Phụ huynh', icon: UserCheck });
+    navItems.push({ to: '/student/requests', label: 'Yêu cầu tìm gia sư', icon: ClipboardList });
     navItems.push({ to: '/student/classes', label: 'Lớp học của tôi', icon: BookOpen });
   } else if (user?.role === 'TUTOR') {
     navItems.push({ to: '/tutor/dashboard', label: 'Tổng quan', icon: LayoutDashboard });

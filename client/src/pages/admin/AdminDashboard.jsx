@@ -191,7 +191,7 @@ export default function AdminDashboard() {
         ['Lớp đang học chính thức (ACTIVE)', kpis.active_classes || 0],
         ['Lớp đang học thử (TRIAL)', kpis.trial_classes || 0],
         ['Tổng số buổi đã xác nhận điểm danh', kpis.confirmed_sessions || 0],
-        ['Tổng học phí tạm tính đã xác nhận (VNĐ)', kpis.total_confirmed_tuition || 0],
+        ['Tổng số phiếu điểm danh đã ghi nhận', kpis.total_attendance_logs || 0],
         [],
         ['II. THỐNG KÊ 5 NHÓM MÔN HỌC TẠI TP. HUẾ'],
         [
@@ -331,17 +331,18 @@ export default function AdminDashboard() {
         <div className="card p-6">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Học phí xác nhận
+              Số buổi đã xác nhận
             </span>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
-              <Wallet className="h-5 w-5" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <CalendarCheck2 className="h-5 w-5" />
             </div>
           </div>
-          <p className="mt-3 font-display text-2xl font-extrabold text-indigo-700">
-            {formatCurrencyVND(kpis.total_confirmed_tuition || 0)}
+          <p className="mt-3 font-display text-3xl font-extrabold text-emerald-700">
+            {kpis.confirmed_sessions || 0}
+            <span className="ml-1.5 text-base font-semibold text-slate-400">buổi</span>
           </p>
           <p className="mt-1.5 text-xs font-medium text-slate-500">
-            Tổng tạm tính minh bạch toàn hệ thống
+            Trên tổng {kpis.total_attendance_logs || 0} buổi đã ghi nhận toàn hệ thống
           </p>
         </div>
       </div>

@@ -165,10 +165,10 @@ async function main() {
       university: 'ĐH Sư phạm - ĐH Huế',
       major: 'Sư phạm Toán học',
       subjects: ['Toán', KHTN],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['Thuận Hóa', 'Phú Xuân', 'An Cựu'],
       hourly_rate: 160000,
-      bio: 'Sinh viên năm 3 khoa Toán - ĐH Sư phạm Huế, GPA 3.72/4.0. Có 2 năm kinh nghiệm luyện thi vào lớp 10 trường Quốc Học Huế và ôn thi tốt nghiệp THPT môn Toán.',
+      bio: 'Sinh viên năm 3 khoa Toán - ĐH Sư phạm Huế, GPA 3.72/4.0. Có 2 năm kinh nghiệm bồi dưỡng học sinh THPT tại TP. Huế và ôn thi tốt nghiệp THPT Quốc gia môn Toán.',
       verification_status: 'VERIFIED',
       reputation_score: 4.9,
       cohort: '2022-2026',
@@ -196,7 +196,7 @@ async function main() {
       university: 'ĐH Ngoại ngữ - ĐH Huế',
       major: 'Sư phạm Tiếng Anh',
       subjects: ['Tiếng Anh'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['An Cựu', 'Vỹ Dạ', 'Thủy Xuân'],
       hourly_rate: 170000,
       bio: 'Sinh viên năm 4 chuyên ngành Sư phạm Tiếng Anh, IELTS 7.5 (Speaking 7.5). Chuyên giảng dạy ngữ pháp nền tảng, giao tiếp và luyện đề thi THPT Quốc gia.',
@@ -226,7 +226,7 @@ async function main() {
       university: 'ĐH Khoa học - ĐH Huế',
       major: 'Hóa học ứng dụng',
       subjects: [KHTN, 'Toán'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['Vỹ Dạ', 'Thuận Hóa', 'Phú Xuân'],
       hourly_rate: 150000,
       bio: 'Sinh viên giỏi Trường ĐH Khoa học Huế, từng đạt giải Nhì HSG Hóa tỉnh Thừa Thiên Huế. Dạy dễ hiểu, bám sát chương trình GDPT 2018 môn Khoa học tự nhiên (Lý, Hóa, Sinh).',
@@ -255,10 +255,10 @@ async function main() {
       university: 'ĐH Kinh tế - ĐH Huế',
       major: 'Hệ thống thông tin quản lý',
       subjects: ['Toán', 'Tin học'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['Thuận Hóa', 'An Cựu', 'Thủy Xuân'],
       hourly_rate: 145000,
-      bio: 'Sinh viên năm 3 ĐH Kinh tế Huế, điểm thi đại học khối A1 đạt 27.15 và giải Ba HSG Tin học. Chuyên dạy Toán tư duy và Tin học lập trình Python/C++ cho học sinh THCS & THPT.',
+      bio: 'Sinh viên năm 3 ĐH Kinh tế Huế, điểm thi đại học khối A1 đạt 27.15 và giải Ba HSG Tin học. Chuyên dạy Toán tư duy và Tin học lập trình Python/C++ cho học sinh THPT.',
       verification_status: 'VERIFIED',
       reputation_score: 4.7,
       cohort: '2022-2026',
@@ -283,7 +283,7 @@ async function main() {
       university: 'ĐH Sư phạm - ĐH Huế',
       major: 'Sư phạm Vật lý',
       subjects: [KHTN, 'Toán'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 11', 'Lớp 12'],
       wards: ['Phú Xuân', 'Thuận Hóa', 'Vỹ Dạ'],
       hourly_rate: 155000,
       bio: 'Sinh viên khoa Vật lý ĐH Sư phạm Huế. Giảng dạy trực quan bằng thí nghiệm mô phỏng, giúp học sinh hiểu sâu bản chất Khoa học tự nhiên (Lý, Hóa, Sinh).',
@@ -311,7 +311,7 @@ async function main() {
       university: 'ĐH Sư phạm - ĐH Huế',
       major: 'Sư phạm Ngữ văn & Lịch sử',
       subjects: ['Văn', 'Lịch sử', 'Địa lý'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['Thủy Xuân', 'An Cựu', 'Thuận Hóa'],
       hourly_rate: 140000,
       bio: 'Sinh viên năm 3 khoa Ngữ văn ĐH Sư phạm Huế, giải Nhì HSG Văn cấp tỉnh. Chuyên kèm môn Văn, Lịch sử và Địa lý khối C00 với phương pháp sơ đồ tư duy dễ nhớ.',
@@ -339,7 +339,7 @@ async function main() {
       university: 'ĐH Khoa học - ĐH Huế',
       major: 'Công nghệ thông tin',
       subjects: ['Tin học', 'Toán', 'Tiếng Anh'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11'],
       wards: ['An Cựu', 'Thuận Hóa'],
       hourly_rate: 135000,
       bio: 'Sinh viên năm 2 ngành Công nghệ thông tin - ĐH Khoa học Huế. Đam mê giảng dạy Tin học lập trình (Python, Scratch, C++) và Toán tư duy cho học sinh tại TP. Huế.',
@@ -365,7 +365,7 @@ async function main() {
       university: 'ĐH Khoa học - ĐH Huế',
       major: 'Địa lý học & Lịch sử',
       subjects: ['Văn', 'Địa lý', 'Lịch sử'],
-      grade_levels: ['THCS', 'THPT'],
+      grade_levels: ['Lớp 10', 'Lớp 11', 'Lớp 12'],
       wards: ['Phú Xuân', 'Vỹ Dạ', 'Thủy Xuân'],
       hourly_rate: 130000,
       bio: 'Sinh viên năm 2 ĐH Khoa học Huế. Đang chờ xác thực thẻ sinh viên, mong muốn đồng hành cùng học sinh ôn luyện Văn, Lịch sử và Địa lý hiệu quả.',
@@ -434,7 +434,7 @@ async function main() {
     createdTutors.push(user);
   }
 
-  // 3. Tạo 4 Học sinh THCS - THPT tại các phường Thuận Hóa, An Cựu, Vỹ Dạ, Phú Xuân
+  // 3. Tạo 4 Học sinh Trung học phổ thông (Lớp 10, 11, 12) tại các phường Thuận Hóa, An Cựu, Vỹ Dạ, Phú Xuân
   const studentsSeedData = [
     {
       email: 'hocsinh1@gmail.com',
@@ -451,8 +451,8 @@ async function main() {
       phone: '0914222302',
       ward: 'An Cựu',
       address: 'Số 118 đường Hùng Vương, Phường An Cựu, TP. Huế',
-      student_grade: 'Lớp 9',
-      school_name: 'THCS Nguyễn Tri Phương - TP. Huế',
+      student_grade: 'Lớp 10',
+      school_name: 'THPT Chuyên Quốc Học - TP. Huế',
     },
     {
       email: 'hocsinh3@gmail.com',
@@ -460,8 +460,8 @@ async function main() {
       phone: '0914222303',
       ward: 'Vỹ Dạ',
       address: 'Số 25 đường Phạm Văn Đồng, Phường Vỹ Dạ, TP. Huế',
-      student_grade: 'Lớp 8',
-      school_name: 'THCS Chu Văn An - TP. Huế',
+      student_grade: 'Lớp 11',
+      school_name: 'THPT Gia Hội - TP. Huế',
     },
     {
       email: 'hocsinh4@gmail.com',
@@ -505,7 +505,7 @@ async function main() {
       student_id: createdStudents[0].student_profile.id,
       title: 'Tìm gia sư Toán 12 luyện thi THPT Quốc gia mục tiêu 8.5+',
       subject: 'Toán',
-      grade_level: 'THPT',
+      grade_level: 'Lớp 12',
       ward: 'Thuận Hóa',
       desired_schedules: [
         { day_of_week: 2, shift: 'EVENING_1' },
@@ -522,17 +522,17 @@ async function main() {
   const req2 = await prisma.tutoringRequest.create({
     data: {
       student_id: createdStudents[1].student_profile.id,
-      title: 'Cần gia sư Tiếng Anh lớp 9 ôn thi vào lớp 10 THPT Hai Bà Trưng',
+      title: 'Cần gia sư Tiếng Anh lớp 10 nâng cao ngữ pháp & đọc hiểu THPT',
       subject: 'Tiếng Anh',
-      grade_level: 'THCS',
+      grade_level: 'Lớp 10',
       ward: 'An Cựu',
       desired_schedules: [
         { day_of_week: 3, shift: 'EVENING_1' },
         { day_of_week: 5, shift: 'EVENING_1' },
         { day_of_week: 7, shift: 'MORNING_2' },
       ],
-      current_level: 'Trung bình khá (6.5 điểm), vốn từ vựng còn hạn chế và hay nhầm lẫn câu điều kiện, mệnh đề quan hệ.',
-      learning_goal: 'Củng cố ngữ pháp trọng tâm lớp 9, luyện đề thi vào 10 đạt 8.0+.',
+      current_level: 'Trung bình khá (6.8 điểm), vốn từ vựng học thuật còn hạn chế và hay nhầm lẫn câu điều kiện, mệnh đề quan hệ.',
+      learning_goal: 'Củng cố ngữ pháp trọng tâm Tiếng Anh 10 Global Success, nâng điểm kiểm tra đạt 8.5+ và tạo nền tảng thi THPT Quốc gia.',
       offered_rate: 170000,
       status: 'MATCHED',
     },
@@ -541,16 +541,16 @@ async function main() {
   const req3 = await prisma.tutoringRequest.create({
     data: {
       student_id: createdStudents[2].student_profile.id,
-      title: 'Tìm sinh viên dạy kèm Khoa học tự nhiên (Lý, Hóa, Sinh) lớp 8 tại Vỹ Dạ',
+      title: 'Tìm sinh viên dạy kèm Khoa học tự nhiên (Lý, Hóa, Sinh) lớp 11 tại Vỹ Dạ',
       subject: KHTN,
-      grade_level: 'THCS',
+      grade_level: 'Lớp 11',
       ward: 'Vỹ Dạ',
       desired_schedules: [
         { day_of_week: 3, shift: 'EVENING_1' },
         { day_of_week: 6, shift: 'EVENING_1' },
       ],
-      current_level: 'Học sinh lớp 8 học tốt phần Sinh học nhưng gặp khó khăn ở phần Hóa học (mol, phương trình phản ứng) và Áp suất Vật lý.',
-      learning_goal: 'Hiểu bản chất bài tập tính toán KHTN 8, đạt học sinh giỏi cuối năm.',
+      current_level: 'Học sinh lớp 11 học tốt phần Sinh học nhưng gặp khó khăn ở phần Cân bằng Hóa học, Đại cương Hóa hữu cơ và Điện trường Vật lý.',
+      learning_goal: 'Hiểu bản chất bài tập tính toán Lý - Hóa 11, đạt học sinh giỏi cuối năm.',
       offered_rate: 150000,
       status: 'MATCHED',
     },
@@ -569,7 +569,7 @@ async function main() {
       tutor_id: createdTutors[0].tutor_profile.id,
       student_id: createdStudents[0].student_profile.id,
       subject: 'Toán',
-      grade_level: 'THPT',
+      grade_level: 'Lớp 12',
       rate_per_session: 160000,
       status: 'ACTIVE',
       trial_confirmed: true,
@@ -582,48 +582,33 @@ async function main() {
       learning_path: {
         create: {
           summary:
-            'Lộ trình 6 tuần tăng tốc môn Toán 12 cho học sinh mức Khá (7.2) hướng tới mục tiêu 8.5+ kỳ thi THPT Quốc gia, tập trung vào Hàm số, Tích phân và Hình học không gian Oxyz.',
+            'Mục tiêu: Củng cố kiến thức trọng tâm Toán 12 (học lực Khá 7.2) và luyện đề đạt 8.5+ kỳ thi tốt nghiệp THPT Quốc gia.',
           generated_by_ai: true,
           milestones: {
             create: [
               {
                 week_number: 1,
-                topic_title: 'Ứng dụng đạo hàm & Khảo sát hàm số nâng cao',
-                objectives: 'Thành thạo cực trị, tương giao đồ thị chứa tham số m và bài toán tối ưu thực tế.',
+                topic_title: 'Ứng dụng đạo hàm & Khảo sát hàm số chứa tham số m',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Rà soát cực trị, tính đơn điệu và tương giao đồ thị bậc 3, hàm phân thức.\n- Phân loại các dạng toán chứa tham số m thường gặp trong đề THPT.\n\nBài tập rèn luyện:\n- 15 câu trắc nghiệm thông hiểu – vận dụng tại lớp.\n- 05 bài tự luận ngắn tìm m để hàm số đạt cực trị.',
                 status: 'COMPLETED',
-                tutor_note: 'Em tiếp thu rất nhanh, đã làm đúng 90% bộ đề vận dụng mức 8 điểm.',
+                tutor_note: 'Em tiếp thu rất nhanh, đã làm đúng 12/15 bài tập trọng tâm.',
               },
               {
                 week_number: 2,
-                topic_title: 'Nguyên hàm - Tích phân và ứng dụng diện tích, thể tích',
-                objectives: 'Nắm vững phương pháp đổi biến, từng phần và tính diện tích hình phẳng giới hạn bởi đồ thị.',
+                topic_title: 'Nguyên hàm - Tích phân đổi biến & Ứng dụng tính thể tích',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Thành thạo phương pháp đổi biến số và tích phân từng phần.\n- Công thức tính diện tích hình phẳng và thể tích khối tròn xoay.\n\nBài tập rèn luyện:\n- 20 câu trắc nghiệm tích phân chuẩn cấu trúc THPT Quốc gia.\n- 04 bài toán thực tế ứng dụng tích phân tính thể tích.',
                 status: 'COMPLETED',
-                tutor_note: 'Đã hoàn thành 40 câu trắc nghiệm chuẩn cấu trúc mới, cần chú ý dấu khi phá trị tuyệt đối.',
+                tutor_note: 'Tiến bộ rõ rệt về tốc độ bấm máy kiểm tra kết quả và trình bày logic.',
               },
               {
                 week_number: 3,
-                topic_title: 'Hệ tọa độ trong không gian Oxyz - Đường thẳng & Mặt phẳng',
-                objectives: 'Lập phương trình mặt phẳng, đường thẳng, tính góc và khoảng cách trong không gian Oxyz.',
+                topic_title: 'Hệ tọa độ Oxyz: Phương trình mặt phẳng, đường thẳng & khoảng cách',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Ôn lại tích có hướng và lập phương trình mặt phẳng, đường thẳng trong Oxyz.\n- Xử lý vị trí tương đối, hình chiếu vuông góc và khoảng cách từ điểm đến mặt phẳng.\n\nBài tập rèn luyện:\n- 12 câu trắc nghiệm Oxyz mức độ thông hiểu và vận dụng.\n- 04 bài toán tìm tọa độ hình chiếu vuông góc và điểm đối xứng.',
                 status: 'IN_PROGRESS',
-                tutor_note: 'Đang luyện chuyên sâu dạng hình chiếu vuông góc và điểm đối xứng.',
-              },
-              {
-                week_number: 4,
-                topic_title: 'Mặt cầu và bài toán cực trị hình học Oxyz',
-                objectives: 'Giải quyết các dạng tương giao mặt cầu - mặt phẳng - đường thẳng ở mức vận dụng.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 5,
-                topic_title: 'Xác suất có điều kiện & Thống kê mẫu số liệu ghép nhóm',
-                objectives: 'Ôn tập công thức Bayes, biến cố độc lập và các số đặc trưng đo độ phân tán.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 6,
-                topic_title: 'Tổng ôn luyện đề chuẩn cấu trúc THPT Quốc gia',
-                objectives: 'Giải 3 đề thi thử bấm giờ 90 phút, tối ưu chiến thuật phân bổ thời gian đạt 8.5+.',
-                status: 'PENDING',
+                tutor_note: 'Kế hoạch buổi 3 do AI gợi ý trước buổi dạy để em xem trước công thức Oxyz.',
               },
             ],
           },
@@ -670,7 +655,7 @@ async function main() {
       tutor_id: createdTutors[1].tutor_profile.id,
       student_id: createdStudents[1].student_profile.id,
       subject: 'Tiếng Anh',
-      grade_level: 'THCS',
+      grade_level: 'Lớp 10',
       rate_per_session: 170000,
       status: 'ACTIVE',
       trial_confirmed: true,
@@ -683,47 +668,33 @@ async function main() {
       learning_path: {
         create: {
           summary:
-            'Lộ trình 6 tuần bứt phá Tiếng Anh lớp 9 ôn thi vào lớp 10 TP. Huế, củng cố nền tảng ngữ pháp, mở rộng từ vựng theo chủ đề và luyện đề chuẩn Sở GD&ĐT.',
+            'Mục tiêu: Củng cố ngữ pháp trọng tâm Tiếng Anh 10 Global Success (học lực 6.8), nâng điểm kiểm tra đạt 8.5+ và tạo nền tảng thi THPT Quốc gia.',
           generated_by_ai: true,
           milestones: {
             create: [
               {
                 week_number: 1,
-                topic_title: 'Hệ thống hóa 12 thì cơ bản & Sự hòa hợp Chủ ngữ - Động từ',
-                objectives: 'Phân biệt chính xác dấu hiệu nhận biết các thì hay ra trong đề thi tuyển sinh lớp 10.',
+                topic_title: 'Tổng ôn 8 thì trọng tâm & Hòa hợp Chủ ngữ - Động từ',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Phân biệt dấu hiệu nhận biết 8 thì thông dụng trong đề kiểm tra Tiếng Anh 10.\n- Khắc phục các lỗi chia động từ và hòa hợp chủ - vị hay mất điểm.\n\nBài tập rèn luyện:\n- 20 câu chia động từ trong ngữ cảnh đoạn văn.\n- 10 câu tìm và sửa lỗi sai ngữ pháp.',
                 status: 'COMPLETED',
                 tutor_note: 'Em làm bài test kiểm tra đạt 8.25/10, đã khắc phục lỗi chia động từ.',
               },
               {
                 week_number: 2,
-                topic_title: 'Câu bị động, Câu điều kiện loại 1-2-3 và Câu ước (Wish)',
-                objectives: 'Viết lại câu không đổi nghĩa và xử lý bài tập trắc nghiệm bẫy ngữ pháp.',
-                status: 'IN_PROGRESS',
-                tutor_note: 'Đã vững câu điều kiện loại 1 và 2, buổi tới luyện thêm dạng đảo ngữ và Wish.',
+                topic_title: 'Chuyên đề Câu bị động các thì & Kỹ năng chuyển đổi câu',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Công thức chuyển đổi câu bị động ở các thì cơ bản và động từ khuyết thiếu.\n- Nhận diện tân ngữ trực tiếp, gián tiếp và trạng từ chỉ thời gian/nơi chốn.\n\nBài tập rèn luyện:\n- 20 câu viết lại câu chuyển sang bị động.\n- 01 bài đọc điền từ kết hợp ngữ pháp câu bị động.',
+                status: 'COMPLETED',
+                tutor_note: 'Làm đúng 18/20 câu bài tập thực hành tại lớp.',
               },
               {
                 week_number: 3,
-                topic_title: 'Mệnh đề quan hệ & Câu tường thuật (Reported Speech)',
-                objectives: 'Sử dụng đúng đại từ quan hệ who/whom/which/whose và quy tắc lùi thì.',
+                topic_title: 'Câu điều kiện loại 1, 2, 3 & Cấu trúc Unless / Wish',
+                objectives:
+                  'Kiến thức trọng tâm:\n- Nắm vững công thức và cách dùng câu điều kiện loại 1, 2, 3 và Unless.\n- Phân biệt cấu trúc câu ước (Wish) ở hiện tại và quá khứ.\n\nBài tập rèn luyện:\n- 15 câu trắc nghiệm chọn đáp án đúng cho câu điều kiện.\n- 08 câu viết lại câu không đổi nghĩa từ tình huống thực tế.',
                 status: 'PENDING',
-              },
-              {
-                week_number: 4,
-                topic_title: 'Cụm động từ (Phrasal Verbs) & Từ vựng trọng tâm lớp 9',
-                objectives: 'Ghi nhớ 80 cụm động từ phổ biến và collocations theo sách giáo khoa Global Success.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 5,
-                topic_title: 'Chiến thuật đọc điền từ (Cloze Test) & Đọc hiểu đoạn văn',
-                objectives: 'Rèn kỹ năng skimming, scanning tìm từ khóa nhanh và đoán nghĩa theo ngữ cảnh.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 6,
-                topic_title: 'Luyện đề thi tuyển sinh lớp 10 Thừa Thiên Huế các năm gần đây',
-                objectives: 'Giải 4 đề chính thức bấm giờ 60 phút, rà soát lỗi sai thường gặp.',
-                status: 'PENDING',
+                tutor_note: 'Kế hoạch buổi 3 do AI gợi ý trước buổi dạy — em ôn lại bảng động từ bất quy tắc nhé.',
               },
             ],
           },
@@ -763,7 +734,7 @@ async function main() {
       tutor_id: createdTutors[2].tutor_profile.id,
       student_id: createdStudents[2].student_profile.id,
       subject: KHTN,
-      grade_level: 'THCS',
+      grade_level: 'Lớp 11',
       rate_per_session: 150000,
       status: 'TRIAL',
       trial_confirmed: true,
@@ -775,37 +746,8 @@ async function main() {
       learning_path: {
         create: {
           summary:
-            'Lộ trình 4 tuần củng cố Khoa học tự nhiên (Lý, Hóa, Sinh) lớp 8, giúp học sinh nắm chắc kỹ năng lập phương trình hóa học và giải bài tập Áp suất.',
-          generated_by_ai: true,
-          milestones: {
-            create: [
-              {
-                week_number: 1,
-                topic_title: 'Mol, Tỉ khối chất khí & Định luật bảo toàn khối lượng',
-                objectives: 'Tính toán thành thạo số mol, khối lượng mol và chuyển đổi đơn vị chuẩn.',
-                status: 'IN_PROGRESS',
-                tutor_note: 'Buổi học thử đã kiểm tra đầu vào, em nắm tốt phần lý thuyết, cần rèn công thức tính mol.',
-              },
-              {
-                week_number: 2,
-                topic_title: 'Cân bằng phương trình hóa học & Tính theo phương trình',
-                objectives: 'Cân bằng nhanh phương trình phản ứng và tính lượng chất tham gia/sản phẩm.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 3,
-                topic_title: 'Khối lượng riêng, Áp suất chất rắn - chất lỏng và Lực đẩy Archimedes',
-                objectives: 'Phân biệt công thức áp suất và vận dụng giải các bài toán thực tế.',
-                status: 'PENDING',
-              },
-              {
-                week_number: 4,
-                topic_title: 'Acid - Base - Muối - Thang pH và Tổng kiểm tra đánh giá',
-                objectives: 'Nhận biết tính chất hóa học cơ bản và làm bài kiểm tra tổng hợp 45 phút.',
-                status: 'PENDING',
-              },
-            ],
-          },
+            'Mục tiêu: Nắm chắc bản chất Cân bằng hóa học, Đại cương Hóa hữu cơ và Điện trường Vật lý 11 để đạt học sinh giỏi cuối năm.',
+          generated_by_ai: false,
         },
       },
       attendance_logs: {
@@ -813,8 +755,8 @@ async function main() {
           {
             session_date: daysAgo(1),
             duration_hours: 1.5,
-            lesson_content: 'Buổi học thử: Đánh giá năng lực đầu vào phần Mol và Áp suất chất lỏng.',
-            student_progress: 'Học sinh ngoan, hợp tác tốt, đã hiểu cách quy đổi khối lượng sang số mol.',
+            lesson_content: 'Buổi học thử: Đánh giá năng lực đầu vào phần Cân bằng hóa học và Điện trường Vật lý 11.',
+            student_progress: 'Học sinh ngoan, hợp tác tốt, đã nắm chắc cách tính pH dung dịch mạnh.',
             is_trial: true,
             status: 'PENDING_CONFIRM',
           },
@@ -848,7 +790,7 @@ async function main() {
       period_label: 'Định kỳ đợt 2 — Tháng 12/2026',
       rating: 5,
       comment:
-        'Sau đợt học tích phân và Oxyz, tốc độ làm đề trắc nghiệm của em tăng rõ rệt. Chị luôn bám sát lộ trình AI và gửi nhận xét chi tiết sau mỗi buổi!',
+        'Sau đợt học tích phân và Oxyz, tốc độ làm đề trắc nghiệm của em tăng rõ rệt. Chị luôn chuẩn bị kế hoạch buổi học rõ ràng và gửi nhận xét chi tiết sau mỗi buổi!',
       is_hidden: false,
       created_at: daysAgo(3),
     },
@@ -863,7 +805,7 @@ async function main() {
       period_label: 'Định kỳ đợt 1 — Tháng 12/2026',
       rating: 5,
       comment:
-        'Anh Bảo phát âm chuẩn, nhiệt tình và có lộ trình ôn thi lớp 10 rất bài bản. Em hoàn toàn yên tâm khi học cùng sinh viên ĐH Huế đã xác thực.',
+        'Anh Bảo phát âm chuẩn, nhiệt tình và có lộ trình học Tiếng Anh lớp 10 THPT rất bài bản. Em hoàn toàn yên tâm khi học cùng sinh viên ĐH Huế đã xác thực.',
       is_hidden: false,
       created_at: daysAgo(5),
     },
@@ -983,11 +925,11 @@ async function main() {
         created_at: hoursAgo(3),
       },
 
-      // Lớp 2: Tiếng Anh THCS — Gia sư Lê Quốc Bảo (createdTutors[1]) & Học sinh (createdStudents[1])
+      // Lớp 2: Tiếng Anh Lớp 10 THPT — Gia sư Lê Quốc Bảo (createdTutors[1]) & Học sinh (createdStudents[1])
       {
         class_id: class2.id,
         sender_id: createdTutors[1].id,
-        content: 'Chào em, anh đã tổng hợp 50 cấu trúc viết lại câu thường ra trong đề thi vào lớp 10 TP. Huế. Buổi tới mình luyện kỹ phần câu điều kiện và câu gián tiếp nhé.',
+        content: 'Chào em, anh đã tổng hợp 50 cấu trúc viết lại câu trọng tâm Tiếng Anh lớp 10 THPT. Buổi tới mình luyện kỹ phần câu điều kiện và câu gián tiếp nhé.',
         is_read: true,
         created_at: hoursAgo(18),
       },
@@ -1003,7 +945,7 @@ async function main() {
       {
         class_id: class3.id,
         sender_id: createdTutors[2].id,
-        content: 'Chào em! Cảm ơn em đã tham gia buổi học thử môn Khoa học tự nhiên hôm qua. Nếu em thấy phù hợp với cách giảng của chị, em có thể bấm Chốt mở lớp chính thức để mình bắt đầu tuần 2 nhé!',
+        content: 'Chào em! Cảm ơn em đã tham gia buổi học thử môn Khoa học tự nhiên hôm qua. Nếu em thấy phù hợp với cách giảng của chị, em có thể bấm Chốt mở lớp chính thức để chị chuẩn bị kế hoạch cho buổi học tiếp theo nhé!',
         is_read: false,
         created_at: hoursAgo(5),
       },

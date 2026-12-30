@@ -4,7 +4,7 @@ import {
   BookOpen,
   ClipboardList,
   Clock,
-  Wallet,
+  CheckCircle2,
   Sparkles,
   Search,
   ArrowRight,
@@ -63,7 +63,7 @@ export default function StudentDashboard() {
           <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
             <MapPin className="h-4 w-4 text-blue-600" />
             Phường {profile?.ward || 'Thuận Hóa'}, TP. Huế • Học sinh{' '}
-            {profile?.student_grade || 'THCS/THPT'}
+            {profile?.student_grade || 'THPT'}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -128,17 +128,18 @@ export default function StudentDashboard() {
         <div className="card p-6">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Tạm tính học phí
+              Số buổi đã xác nhận
             </span>
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <Wallet className="h-5 w-5" />
+              <CheckCircle2 className="h-5 w-5" />
             </div>
           </div>
-          <p className="mt-3 font-display text-2xl font-extrabold text-emerald-700">
-            {formatCurrencyVND(stats.total_confirmed_tuition || 0)}
+          <p className="mt-3 font-display text-3xl font-extrabold text-emerald-700">
+            {stats.confirmed_sessions || 0}
+            <span className="ml-1.5 text-sm font-semibold text-slate-400">buổi</span>
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            {stats.confirmed_sessions || 0} buổi đã xác nhận
+            Hai bên tự đối soát trực tiếp theo số buổi thực học
           </p>
         </div>
       </div>
@@ -150,7 +151,7 @@ export default function StudentDashboard() {
             <div>
               <h2 className="text-base font-bold text-slate-900">Lớp học gần đây của tôi</h2>
               <p className="mt-0.5 text-xs text-slate-500">
-                Theo dõi nhanh tiến độ lộ trình, lịch sử điểm danh và tạm tính học phí từng lớp.
+                Theo dõi nhanh tiến độ buổi học và lịch sử xác nhận điểm danh từng lớp.
               </p>
             </div>
             <Link
@@ -225,8 +226,8 @@ export default function StudentDashboard() {
                         </span>
                       )}
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-sm font-extrabold text-slate-900">
-                      {formatCurrencyVND(cls.summary_stats?.estimated_tuition || 0)}
+                    <span className="shrink-0 whitespace-nowrap text-xs font-bold text-indigo-700">
+                      Tham khảo: {formatCurrencyVND(cls.rate_per_session)}/buổi
                     </span>
                   </div>
                 </Link>

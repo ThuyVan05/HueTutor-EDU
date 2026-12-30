@@ -19,7 +19,7 @@ function subjectMatches(tutorSubjects, targetSubject) {
  * Tổng điểm tối đa = 100%:
  *  - Môn học phù hợp: 30 điểm
  *  - Khu vực phường tại TP. Huế: 25 điểm
- *  - Cấp học (THCS/THPT): 15 điểm
+ *  - Khối lớp THPT (Lớp 10, Lớp 11, Lớp 12): 15 điểm
  *  - Trùng khớp lịch rảnh (Ma trận 7 ngày x 3 ca): 15 điểm
  *  - Xác thực thẻ sinh viên ĐH Huế (VERIFIED): 10 điểm
  *  - Điểm uy tín (reputation_score / 5 * 5): 5 điểm
@@ -61,26 +61,25 @@ function calculateCompatibilityScore(tutorProfile, criteria = {}) {
     score += tutorWards.length >= 3 ? 22 : tutorWards.length > 0 ? 18 : 10;
   }
 
-  // 3. Cấp học THCS / THPT (15 điểm)
+  // 3. Khối lớp Trung học phổ thông (Lớp 10, Lớp 11, Lớp 12) (15 điểm)
   if (criteria.grade_level) {
-    const normalizedGrade = criteria.grade_level.toUpperCase();
-    const mappedLevel =
-      normalizedGrade.includes('10') ||
-      normalizedGrade.includes('11') ||
-      normalizedGrade.includes('12') ||
-      normalizedGrade === 'THPT'
-        ? 'THPT'
-        : normalizedGrade.includes('6') ||
-            normalizedGrade.includes('7') ||
-            normalizedGrade.includes('8') ||
-            normalizedGrade.includes('9') ||
-            normalizedGrade === 'THCS'
-          ? 'THCS'
-          : criteria.grade_level;
+    const rawGrade = String(criteria.grade_level).trim();
+    const normalizedGrade = rawGrade.toUpperCase();
+    const targetGrade = normalizedGrade.includes('10')
+      ? 'Lớp 10'
+      : normalizedGrade.includes('11')
+        ? 'Lớp 11'
+        : normalizedGrade.includes('12')
+          ? 'Lớp 12'
+          : rawGrade;
 
-    if (tutorGrades.includes(mappedLevel)) {
+    if (
+      tutorGrades.includes(targetGrade) ||
+      (targetGrade.toUpperCase() === 'THPT' && tutorGrades.length > 0) ||
+      (tutorGrades.includes('THPT') && ['Lớp 10', 'Lớp 11', 'Lớp 12'].includes(targetGrade))
+    ) {
       score += 15;
-      reasons.push(`Phù hợp cấp ${mappedLevel}`);
+      reasons.push(`Phù hợp ${targetGrade}`);
     }
   } else {
     score += tutorGrades.length >= 2 ? 14 : tutorGrades.length === 1 ? 11 : 6;

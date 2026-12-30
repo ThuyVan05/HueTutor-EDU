@@ -109,9 +109,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-                Đồng hành cùng học sinh THCS – THPT tại Thành phố Huế với đội ngũ gia sư sinh viên
-                Đại học Huế đã xác thực định danh. Trải nghiệm học thử 1 buổi và theo dõi tiến độ
-                học tập cá nhân hóa từng tuần.
+                Đồng hành cùng Học sinh Trung học phổ thông (Lớp 10, 11, 12) &amp; Phụ huynh tại
+                Thành phố Huế với đội ngũ gia sư sinh viên Đại học Huế đã xác thực định danh. Trải
+                nghiệm học thử 1 buổi và theo dõi kế hoạch, tiến độ học tập từng buổi.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -167,8 +167,8 @@ export default function HomePage() {
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-slate-900">Quản lý Tiến độ Học tập</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    Gợi ý kế hoạch học tập cá nhân hóa theo từng tuần, bám sát học lực hiện tại và
-                    mục tiêu điểm số của học sinh.
+                    AI gợi ý nội dung trọng tâm &amp; bài tập rèn luyện trước từng buổi học, bám sát
+                    học lực hiện tại và mục tiêu THPT của học sinh.
                   </p>
                 </div>
               </div>
@@ -178,10 +178,12 @@ export default function HomePage() {
                   <BookOpenCheck className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-900">Điểm danh &amp; Học phí Minh bạch</h3>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Điểm danh &amp; Thống kê Buổi học Minh bạch
+                  </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    Học sinh xác nhận sau mỗi buổi dạy, hệ thống tự động tổng hợp bảng kê học phí
-                    định kỳ.
+                    Phụ huynh / Học sinh xác nhận sau mỗi buổi dạy, hệ thống thống kê rõ ràng số
+                    buổi thực học để hai bên tự đối soát trực tiếp.
                   </p>
                 </div>
               </div>
@@ -291,7 +293,7 @@ export default function HomePage() {
                 onChange={(e) => setFilters((f) => ({ ...f, grade_level: e.target.value }))}
                 className="input-field px-2.5"
               >
-                <option value="">Cấp</option>
+                <option value="">Khối lớp</option>
                 {GRADE_LEVELS.map((g) => (
                   <option key={g} value={g}>
                     {g}

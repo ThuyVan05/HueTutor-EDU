@@ -8,6 +8,10 @@ const {
   INCOMPLETE_PROFILE_MESSAGE,
 } = require('../utils/studentProfile.util');
 
+function formatVND(amount) {
+  return `${new Intl.NumberFormat('vi-VN').format(Number(amount) || 0)}đ`;
+}
+
 function sanitizeScheduleList(rawSchedules) {
   let list = rawSchedules;
   if (typeof list === 'string') {
@@ -68,7 +72,14 @@ async function listOpenRequests(req, res, next) {
           select: { id: true, tutor_id: true, status: true },
         },
         applications: {
-          select: { id: true, tutor_id: true, status: true, message: true, created_at: true },
+          select: {
+            id: true,
+            tutor_id: true,
+            proposed_rate: true,
+            status: true,
+            message: true,
+            created_at: true,
+          },
         },
       },
     });
@@ -518,47 +529,25 @@ async function acceptRequestByTutor(req, res, next) {
       });
     }
 
-    // Tự động khởi tạo lộ trình AI cho lớp học mới (luôn an toàn với cơ chế Fallback nếu AI chậm/lỗi)
-    if (auto_generate_path) {
-      try {
-        let aiPlan;
-        try {
-          aiPlan = await generateLearningPath({
-            subject: tutoringRequest.subject,
-            grade_level: tutoringRequest.grade_level,
-            current_level: tutoringRequest.current_level,
-            learning_goal: tutoringRequest.learning_goal,
-            weeks,
-          });
-        } catch (aiErr) {
-          console.warn('[acceptRequestByTutor] Fallback lộ trình do lỗi AI:', aiErr.message);
-          aiPlan = buildFallbackLearningPath({
-            subject: tutoringRequest.subject,
-            grade_level: tutoringRequest.grade_level,
-            current_level: tutoringRequest.current_level,
-            learning_goal: tutoringRequest.learning_goal,
-            weeks,
-          });
-        }
+    // Chỉ khởi tạo 1 bản ghi learning_paths trống (lưu mục tiêu học tập) — không sinh sẵn các tuần cố định
+    try {
+      const goalSummary = tutoringRequest.learning_goal?.trim()
+        ? `Mục tiêu học tập: ${tutoringRequest.learning_goal.trim()}${
+            tutoringRequest.current_level?.trim()
+              ? ` • Học lực hiện tại: ${tutoringRequest.current_level.trim()}`
+              : ''
+          }`
+        : `Kế hoạch học tập môn ${tutoringRequest.subject} (${tutoringRequest.grade_level}).`;
 
-        await prisma.learningPath.create({
-          data: {
-            class_id: createdClass.id,
-            summary: aiPlan.summary,
-            generated_by_ai: aiPlan.generated_by_ai,
-            milestones: {
-              create: aiPlan.milestones.map((m) => ({
-                week_number: m.week_number,
-                topic_title: m.topic_title,
-                objectives: m.objectives,
-                status: 'PENDING',
-              })),
-            },
-          },
-        });
-      } catch (pathErr) {
-        console.warn('[acceptRequestByTutor] Không thể lưu lộ trình khởi tạo:', pathErr.message);
-      }
+      await prisma.learningPath.create({
+        data: {
+          class_id: createdClass.id,
+          summary: goalSummary,
+          generated_by_ai: false,
+        },
+      });
+    } catch (pathErr) {
+      console.warn('[acceptRequestByTutor] Không thể khởi tạo bản ghi learning_paths:', pathErr.message);
     }
 
     try {
@@ -574,7 +563,7 @@ async function acceptRequestByTutor(req, res, next) {
 
     return res.status(201).json({
       success: true,
-      message: 'Ứng tuyển nhận lớp thành công! Lớp học thử và lộ trình học tập đã được khởi tạo.',
+      message: 'Nhận lớp thành công! Lớp học thử đã được khởi tạo — bạn có thể dùng AI gợi ý kế hoạch buổi dạy đầu tiên.',
       data: createdClass,
     });
   } catch (err) {
@@ -592,7 +581,7 @@ async function applyToRequest(req, res, next) {
       });
     }
 
-    const { message = '' } = req.body || {};
+    const { message = '', proposed_rate } = req.body || {};
 
     const tutorProfile = await prisma.tutorProfile.findUnique({
       where: { user_id: req.user.id },
@@ -628,6 +617,18 @@ async function applyToRequest(req, res, next) {
       });
     }
 
+    let resolvedProposedRate = Number(tutoringRequest.offered_rate) || 150000;
+    if (proposed_rate !== undefined && proposed_rate !== null && String(proposed_rate).trim() !== '') {
+      const parsed = Math.round(Number(proposed_rate));
+      if (!Number.isFinite(parsed) || parsed < 50000 || parsed > 5000000) {
+        return res.status(400).json({
+          success: false,
+          message: 'Mức học phí đề xuất không hợp lệ (tối thiểu 50.000đ và tối đa 5.000.000đ/buổi).',
+        });
+      }
+      resolvedProposedRate = parsed;
+    }
+
     const existingApp = await prisma.requestApplication.findUnique({
       where: {
         request_id_tutor_id: {
@@ -648,16 +649,22 @@ async function applyToRequest(req, res, next) {
       data: {
         request_id: requestId,
         tutor_id: tutorProfile.id,
+        proposed_rate: resolvedProposedRate,
         message: String(message || '').trim() || null,
         status: 'PENDING',
       },
     });
 
+    const isNegotiatedRate = resolvedProposedRate !== Number(tutoringRequest.offered_rate);
+    const rateNote = isNegotiatedRate
+      ? ` với mức học phí tham khảo đề xuất ${formatVND(resolvedProposedRate)}/buổi (tin đăng: ${formatVND(tutoringRequest.offered_rate)}/buổi)`
+      : ` với mức học phí tham khảo ${formatVND(resolvedProposedRate)}/buổi`;
+
     try {
       await createNotification({
         userId: tutoringRequest.student.user_id,
         title: `Gia sư ứng tuyển môn ${tutoringRequest.subject}`,
-        message: `Gia sư ${req.user.full_name} vừa ứng tuyển vào yêu cầu tìm gia sư ${tutoringRequest.subject} của bạn.`,
+        message: `Gia sư ${req.user.full_name} vừa ứng tuyển vào yêu cầu tìm gia sư ${tutoringRequest.subject} của bạn${rateNote}.`,
         link: '/student/requests',
       });
     } catch (notiErr) {
@@ -666,7 +673,7 @@ async function applyToRequest(req, res, next) {
 
     return res.status(201).json({
       success: true,
-      message: 'Đã gửi đơn ứng tuyển thành công! Đang chờ Học sinh xem xét và duyệt.',
+      message: 'Đã gửi đơn ứng tuyển thành công! Đang chờ Phụ huynh / Học sinh xem xét và duyệt.',
       data: createdApp,
     });
   } catch (err) {
@@ -771,7 +778,10 @@ async function respondToApplication(req, res, next) {
 
     const resolvedRate = Math.max(
       50000,
-      Number(application.request.offered_rate) || Number(application.tutor.hourly_rate) || 150000
+      Number(application.proposed_rate) ||
+        Number(application.request.offered_rate) ||
+        Number(application.tutor.hourly_rate) ||
+        150000
     );
     const defaultTrialDate = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
 
@@ -826,45 +836,25 @@ async function respondToApplication(req, res, next) {
 
     const { acceptedApp, createdClass } = txResult;
 
-    // Khởi tạo lộ trình AI cá nhân hóa cho lớp học mới (luôn an toàn với Fallback)
+    // Chỉ khởi tạo 1 bản ghi learning_paths trống (lưu mục tiêu học tập) — không sinh sẵn các tuần cố định
     try {
-      let aiPlan;
-      try {
-        aiPlan = await generateLearningPath({
-          subject: application.request.subject,
-          grade_level: application.request.grade_level,
-          current_level: application.request.current_level,
-          learning_goal: application.request.learning_goal,
-          weeks: 6,
-        });
-      } catch (aiErr) {
-        console.warn('[respondToApplication] Fallback lộ trình AI:', aiErr.message);
-        aiPlan = buildFallbackLearningPath({
-          subject: application.request.subject,
-          grade_level: application.request.grade_level,
-          current_level: application.request.current_level,
-          learning_goal: application.request.learning_goal,
-          weeks: 6,
-        });
-      }
+      const goalSummary = application.request.learning_goal?.trim()
+        ? `Mục tiêu học tập: ${application.request.learning_goal.trim()}${
+            application.request.current_level?.trim()
+              ? ` • Học lực hiện tại: ${application.request.current_level.trim()}`
+              : ''
+          }`
+        : `Kế hoạch học tập môn ${application.request.subject} (${application.request.grade_level}).`;
 
       await prisma.learningPath.create({
         data: {
           class_id: createdClass.id,
-          summary: aiPlan.summary,
-          generated_by_ai: aiPlan.generated_by_ai,
-          milestones: {
-            create: aiPlan.milestones.map((m) => ({
-              week_number: m.week_number,
-              topic_title: m.topic_title,
-              objectives: m.objectives,
-              status: 'PENDING',
-            })),
-          },
+          summary: goalSummary,
+          generated_by_ai: false,
         },
       });
     } catch (pathErr) {
-      console.warn('[respondToApplication] Không thể lưu lộ trình khởi tạo:', pathErr.message);
+      console.warn('[respondToApplication] Không thể khởi tạo bản ghi learning_paths:', pathErr.message);
     }
 
     // Thông báo cho Gia sư được duyệt
@@ -872,7 +862,7 @@ async function respondToApplication(req, res, next) {
       await createNotification({
         userId: application.tutor.user_id,
         title: `Chúc mừng! Học sinh đã duyệt ứng tuyển lớp ${application.request.subject}`,
-        message: `Chúc mừng! Học sinh ${application.request.student.user.full_name} đã duyệt ứng tuyển của bạn cho môn ${application.request.subject}. Hãy vào xác nhận lịch dạy thử.`,
+        message: `Chúc mừng! Phụ huynh / Học sinh ${application.request.student.user.full_name} đã duyệt ứng tuyển của bạn cho môn ${application.request.subject} với mức học phí tham khảo thỏa thuận ${formatVND(resolvedRate)}/buổi. Hãy vào xác nhận lịch dạy thử.`,
         link: `/classes/${createdClass.id}`,
       });
     } catch (notiErr) {

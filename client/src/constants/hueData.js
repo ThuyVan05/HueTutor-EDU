@@ -43,17 +43,9 @@ export const OTHER_SUBJECT_SUGGESTIONS = [
   'Giáo dục công dân',
 ];
 
-export const GRADE_LEVELS = ['THCS', 'THPT'];
+export const GRADE_LEVELS = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
 
-export const STUDENT_GRADES = [
-  'Lớp 6',
-  'Lớp 7',
-  'Lớp 8',
-  'Lớp 9',
-  'Lớp 10',
-  'Lớp 11',
-  'Lớp 12',
-];
+export const STUDENT_GRADES = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
 
 export const DAYS_OF_WEEK = [
   { value: 2, short: 'T2', label: 'Thứ 2' },

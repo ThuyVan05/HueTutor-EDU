@@ -93,8 +93,8 @@ export default function AdminClassesPage() {
     });
   }, [classes, searchTerm]);
 
-  const totalEstimatedTuition = useMemo(
-    () => filteredClasses.reduce((sum, cls) => sum + (cls.estimated_total_tuition || 0), 0),
+  const totalConfirmedSessions = useMemo(
+    () => filteredClasses.reduce((sum, cls) => sum + (cls.confirmed_sessions_count || 0), 0),
     [filteredClasses]
   );
 
@@ -113,18 +113,18 @@ export default function AdminClassesPage() {
             <span>Giám sát Lớp học Toàn hệ thống</span>
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Theo dõi toàn bộ lớp học thử, lớp chính thức, lịch sử xác nhận điểm danh, học phí tạm
-            tính và lịch báo vắng/học bù tại TP. Huế.
+            Theo dõi toàn bộ lớp học thử, lớp chính thức, số buổi thực học đã xác nhận và lịch báo
+            vắng/học bù tại TP. Huế.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-4 py-2 text-right">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-indigo-600">
-              Tổng học phí tạm tính (đang hiển thị)
+          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-2 text-right">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
+              Tổng số buổi đã xác nhận (đang hiển thị)
             </p>
-            <p className="font-display text-base font-extrabold text-indigo-900">
-              {formatCurrencyVND(totalEstimatedTuition)}
+            <p className="font-display text-base font-extrabold text-emerald-900">
+              {totalConfirmedSessions} buổi
             </p>
           </div>
         </div>
@@ -196,9 +196,9 @@ export default function AdminClassesPage() {
                 <th className="whitespace-nowrap px-4 py-3.5">Môn học &amp; Cấp lớp</th>
                 <th className="whitespace-nowrap px-4 py-3.5">Gia sư (ĐH Huế)</th>
                 <th className="whitespace-nowrap px-4 py-3.5">Học sinh (TP. Huế)</th>
-                <th className="whitespace-nowrap px-4 py-3.5 text-right">Học phí/buổi</th>
-                <th className="whitespace-nowrap px-4 py-3.5 text-center">Buổi đã xác nhận</th>
-                <th className="whitespace-nowrap px-4 py-3.5 text-right">Tổng học phí tạm tính</th>
+                <th className="whitespace-nowrap px-4 py-3.5 text-right">Học phí tham khảo/buổi</th>
+                <th className="whitespace-nowrap px-4 py-3.5 text-center">Tổng buổi ghi nhận</th>
+                <th className="whitespace-nowrap px-4 py-3.5 text-center">Số buổi đã xác nhận</th>
                 <th className="whitespace-nowrap px-4 py-3.5 text-center">Báo vắng / Học bù</th>
                 <th className="whitespace-nowrap px-4 py-3.5 text-center">Trạng thái</th>
                 <th className="whitespace-nowrap px-4 py-3.5 text-right">Thao tác</th>
@@ -219,7 +219,7 @@ export default function AdminClassesPage() {
                   <td className="px-4 py-3.5">
                     <div className="font-bold text-slate-900">{cls.subject}</div>
                     <div className="mt-0.5 text-xs font-medium text-slate-500">
-                      Cấp học: {cls.grade_level}
+                      Khối lớp: {cls.grade_level}
                     </div>
                   </td>
 
@@ -257,25 +257,15 @@ export default function AdminClassesPage() {
                     {formatCurrencyVND(cls.rate_per_session)}
                   </td>
 
+                  <td className="whitespace-nowrap px-4 py-3.5 text-center font-bold text-slate-700">
+                    {cls.total_attendance_count} buổi
+                  </td>
+
                   <td className="whitespace-nowrap px-4 py-3.5 text-center">
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {cls.confirmed_sessions_count} buổi
                     </span>
-                    {cls.total_attendance_count > cls.confirmed_sessions_count && (
-                      <div className="mt-1 text-[11px] text-slate-400">
-                        Tổng ghi nhận: {cls.total_attendance_count}
-                      </div>
-                    )}
-                  </td>
-
-                  <td className="whitespace-nowrap px-4 py-3.5 text-right font-extrabold text-indigo-700">
-                    {formatCurrencyVND(cls.estimated_total_tuition)}
-                    {cls.confirmed_sessions_count > cls.billable_confirmed_sessions && (
-                      <div className="mt-0.5 text-[10px] font-medium text-amber-600">
-                        (Trừ buổi học thử 0đ)
-                      </div>
-                    )}
                   </td>
 
                   <td className="whitespace-nowrap px-4 py-3.5 text-center">
@@ -370,7 +360,7 @@ export default function AdminClassesPage() {
                 <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
                     <Wallet className="h-4 w-4 text-indigo-600" />
-                    <span>Học phí / buổi</span>
+                    <span>Học phí tham khảo / buổi</span>
                   </div>
                   <p className="mt-1 text-base font-extrabold text-slate-900">
                     {formatCurrencyVND(selectedClass.rate_per_session)}
@@ -380,23 +370,23 @@ export default function AdminClassesPage() {
                 <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
                     <CalendarCheck2 className="h-4 w-4 text-emerald-600" />
-                    <span>Điểm danh đã xác nhận</span>
+                    <span>Số buổi đã xác nhận</span>
                   </div>
                   <p className="mt-1 text-base font-extrabold text-emerald-800">
-                    {selectedClass.confirmed_sessions_count} buổi{' '}
-                    <span className="text-xs font-semibold text-emerald-600">
-                      ({selectedClass.billable_confirmed_sessions} buổi tính phí)
-                    </span>
+                    {selectedClass.confirmed_sessions_count} buổi
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-indigo-700">
-                    <Sparkles className="h-4 w-4 text-indigo-600" />
-                    <span>Tổng học phí tạm tính</span>
+                    <Clock className="h-4 w-4 text-indigo-600" />
+                    <span>Tổng buổi ghi nhận</span>
                   </div>
                   <p className="mt-1 text-base font-extrabold text-indigo-900">
-                    {formatCurrencyVND(selectedClass.estimated_total_tuition)}
+                    {selectedClass.total_attendance_count} buổi{' '}
+                    <span className="text-xs font-semibold text-amber-600">
+                      ({Math.max(0, selectedClass.total_attendance_count - selectedClass.confirmed_sessions_count)} chờ duyệt)
+                    </span>
                   </p>
                 </div>
               </div>

@@ -1,13 +1,13 @@
 # HueTutor EDU — Hệ thống Kết nối Gia sư Sinh viên Đại học Huế
 
 > **Đề tài Khóa luận Tốt nghiệp:**  
-> **Phát triển hệ thống kết nối gia sư sinh viên Đại học Huế và quản lý tiến độ học tập cho học sinh bậc phổ thông (THCS – THPT) tại Thành phố Huế sử dụng ReactJS, Node.js.**
+> **Phát triển hệ thống kết nối gia sư sinh viên Đại học Huế và quản lý tiến độ học tập cho học sinh bậc Trung học phổ thông (THPT) tại Thành phố Huế sử dụng ReactJS, Node.js.**
 
 ---
 
 ## 1. Giới thiệu tổng quan
 
-**HueTutor EDU** là nền tảng Web Full-Stack hỗ trợ kết nối học sinh phổ thông (THCS – THPT) tại Thành phố Huế với đội ngũ gia sư là sinh viên các trường thành viên Đại học Huế (ĐH Sư phạm, ĐH Ngoại ngữ, ĐH Kinh tế, ĐH Khoa học, ĐH Y Dược...) đã qua quy trình **xác thực danh tính học thuật 3 lớp** (Email `.edu.vn`, MSSV & chuyên ngành, kiểm duyệt ảnh Thẻ sinh viên bảo mật).
+**HueTutor EDU** là nền tảng Web Full-Stack hỗ trợ kết nối học sinh Trung học phổ thông (THPT – Lớp 10, Lớp 11, Lớp 12) tại Thành phố Huế với đội ngũ gia sư là sinh viên các trường thành viên Đại học Huế (ĐH Sư phạm, ĐH Ngoại ngữ, ĐH Kinh tế, ĐH Khoa học, ĐH Y Dược...) đã qua quy trình **xác thực danh tính học thuật 3 lớp** (Email `.edu.vn`, MSSV & chuyên ngành, kiểm duyệt ảnh Thẻ sinh viên bảo mật).
 
 Hệ thống tập trung giải quyết 4 bài toán thực tế tại địa bàn TP. Huế:
 - **Xác thực tin cậy 3 lớp:** Bảo vệ ảnh thẻ sinh viên trong thư mục nội bộ `server/uploads/private_cards/` (chỉ Quản trị viên truy xuất qua route bảo mật), hiển thị huy hiệu xác thực minh bạch cho gia sư đã duyệt.
